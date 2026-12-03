@@ -1,207 +1,24 @@
 /* =========================================================
-   a11y.css — 可読性・操作性の補正（デジタル庁デザインシステムの基準に準拠）
-   style.css は YMAA 専用ページ（work-detail-kiku-ymaa.html）と共有しているため
-   直接は触らず、通常ページだけがこのファイルを style.css の後に読み込む。
+   a11y.css — フォーカス表示のみ（デジタル庁デザインシステムの基準に準拠）
+   文字サイズ・余白・レイアウトは style.css の定義をそのまま使う。
    ========================================================= */
 
-/* ---------- 文字サイズ・行高・文字色 ---------- */
-:root {
-  /* 本文 16px 以上。xs は日付・ラベル等の補助情報のみ（14px） */
-  --fs-xs: 0.875rem;
-  --fs-sm: 1rem;
-  --fs-base: 1rem;
-  --fs-md: 1.125rem;
-
-  /* 本文 1.7、短い行 1.5（行高 2 は間延びして段落の塊が読み取りにくい） */
-  --lh-body: 1.7;
-  --lh-tight: 1.5;
-
-  /* 補助テキスト：背景の最も暗い #e2eaf5 上でも 4.5:1 以上（約 4.9:1） */
-  --c-gray: #5b6377;
-}
-
-@media (max-width: 720px) {
-  :root {
-    /* 8px グリッドに揃えたモバイル余白 */
-    --m-space-1: 16px;
-    --m-space-3: 48px;
-    --m-fs-xs: 14px;
-    --m-fs-sm: 16px;
-    --m-fs-base: 16px;
-    --fs-xs: 14px;
-    --fs-sm: 16px;
-    --fs-base: 16px;
-    --fs-md: 18px;
-    /* 画面左右の余白 20px */
-    --gutter: 20px;
-  }
-}
-
-/* 薄いグレー（#ccd3e2、約 1.5:1）を文字に使っていた箇所を補助色へ */
-.heading__num,
-.hero__eyebrow-mark,
-.output__index,
-.news-item__arrow {
-  color: var(--c-gray);
-}
-
-/* 見出しの行高 1.4 */
-h1, h2, h3,
-.hero__title,
-.heading__title,
-.work-card__title,
-.news-upcoming__title,
-.project-head__title {
-  line-height: 1.4;
-}
-
-/* 日本語の斜体は字形が崩れて読みにくいため標準体に */
-em, i, cite,
-.marquee__track span em {
-  font-style: normal;
-}
-
-.award-mark__text {
-  font-size: var(--fs-xs);
-}
-
-/* ---------- フォーカス表示 ---------- */
 :focus-visible {
   outline: 2px solid var(--c-fg);
   outline-offset: 3px;
 }
 
-a:focus-visible,
-button:focus-visible {
-  outline: 2px solid var(--c-fg);
-  outline-offset: 3px;
+/* 展示・登壇／受賞歴の見出し（セクション見出しと同じ明朝・字間、サイズは一段小さく） */
+.timeline__label {
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  line-height: 1.4;
+  margin: 48px 0 16px;
 }
 
-/* ---------- タップ領域 44px 以上 ---------- */
-.nav__link,
-.lang-toggle,
-.menu-toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-}
-
-.lang-toggle,
-.menu-toggle {
-  min-width: 44px;
-}
-
-.lang-toggle {
-  padding: 0 12px;
-}
-
-/* 下線付きの小さなテキストリンクは、見た目を変えずに当たり判定だけ広げる */
-.project-links a,
-.pickup__link,
-.site-footer__socials a,
-.contact-block__mail,
-.figcap a,
-.timeline__text a {
-  position: relative;
-  display: inline-block;
-}
-
-.project-links a::before,
-.pickup__link::before,
-.site-footer__socials a::before,
-.contact-block__mail::before,
-.figcap a::before,
-.timeline__text a::before {
-  content: "";
-  position: absolute;
-  inset: -12px -8px;
-}
-
-/* 広げた当たり判定が重ならないよう、隣接リンクの間隔を確保 */
-.project-links {
-  gap: 24px 32px;
-}
-
-.site-footer__socials {
-  flex-wrap: wrap;
-  gap: 16px 24px;
-}
-
-/* ---------- モバイルのレイアウト・余白（8px 単位） ---------- */
-@media (max-width: 720px) {
-  .section--tight-top {
-    padding-top: 40px;
-  }
-
-  .heading {
-    margin-bottom: 32px;
-  }
-
-  .timeline__row,
-  .news-item {
-    padding: 16px 0;
-  }
-
-  .timeline__text {
-    font-size: var(--fs-sm);
-  }
-
-  .prose + .prose,
-  .reveal .prose + .prose {
-    margin-top: 24px;
-  }
-
-  .project-head__meta,
-  .project-links a {
-    font-size: var(--fs-sm);
-  }
-
-  .project-links {
-    gap: 24px;
-  }
-
-  /* ハンバーガー内メニュー：項目間隔とタップ領域 */
-  .nav {
-    padding: 24px 32px;
-  }
-
-  .nav__list {
-    gap: 8px;
-  }
-
-  .nav__link {
-    width: 100%;
-    justify-content: flex-start;
-  }
-
-  .lang-toggle {
-    margin-top: 16px;
-  }
-
-  /* 住所など長い語句の改行禁止を解除し、狭い画面でのはみ出しを防ぐ */
-  .nw,
-  .nowrap {
-    white-space: normal;
-  }
-
-  /* auto-phrase 指定下でも、長い書名・論文名が画面外にはみ出さないよう折り返す */
-  .news-item > *,
-  .timeline__row > *,
-  .project-head__meta > * {
-    min-width: 0;
-  }
-
-  .news-item__text,
-  .timeline__text,
-  .project-head__meta,
-  .prose {
-    overflow-wrap: anywhere;
-  }
-
-  .site-footer__row {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 16px;
-  }
+/* 直前の .heading が 80px の下余白を持つため、最初の見出しは上余白を重ねない */
+.heading + .timeline__label {
+  margin-top: 0;
 }
