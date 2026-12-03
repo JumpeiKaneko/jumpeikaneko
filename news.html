@@ -9,7 +9,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+Antique:wght@400;500;700&family=Zen+Old+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=32">
-<link rel="stylesheet" href="css/a11y.css?v=1">
 </head>
 <body data-page="news">
 
@@ -51,27 +50,56 @@
     </div>
 
     <article class="news-upcoming reveal">
-      <p class="news-upcoming__eyebrow" data-en="Upcoming — 2026.12.23 Wed.">開催予定 — 2026.12.23 Wed.</p>
-      <h3 class="news-upcoming__title" data-en="Open Up ACTION for GOOD AWARDS 2026 — Final Selection">オープンアップ ACTION for GOOD AWARDS 2026 最終選考会</h3>
+      <div class="news-upcoming__media project-media project-media--full img-wipe">
+        <a href="listen-to-the-painting.html" aria-label="絵画を聴く 音声ガイド鑑賞会">
+          <img src="images/listen/main.jpg" alt="絵画を聴く 音声ガイド鑑賞会" loading="lazy">
+        </a>
+      </div>
+
+      <p class="news-upcoming__eyebrow" data-en="Upcoming — 2026.11.28 Sat.">開催予定 — 2026.11.28 Sat.</p>
+      <h3 class="news-upcoming__title" data-en="Listen to the Painting: Audio Guide Appreciation Event">絵画を聴く 音声ガイド鑑賞会</h3>
 
       <div class="news-upcoming__body">
         <div class="news-upcoming__info">
           <ul class="timeline">
             <li class="timeline__row">
               <span class="timeline__date" data-en="Date">日時</span>
-              <span class="timeline__text" data-en="Wednesday, December 23, 2026">2026年12月23日（水）</span>
+              <span class="timeline__text" data-en="Saturday, November 28, 2026 / 11:00–20:00">2026年11月28日（土）11:00〜20:00</span>
             </li>
             <li class="timeline__row">
-              <span class="timeline__date" data-en="Venue">会場</span>
-              <span class="timeline__text" data-en="Hamarikyu Asahi Small Hall (Tsukiji, Chuo-ku, Tokyo)">浜離宮朝日小ホール<span class="nw">（東京都中央区築地）</span></span>
+              <span class="timeline__date" data-en="Session">体験</span>
+              <span class="timeline__text" data-en="Audio guide: 11:00–18:00 / 19:00–20:00 (Reservation required, 5 per session)">音声ガイド体験　11:00〜18:00・19:00〜20:00<span class="nw">（予約制・各回5名）</span></span>
+            </li>
+            <li class="timeline__row">
+              <span class="timeline__date" data-en="Live">ライブ</span>
+              <span class="timeline__text" data-en="Live: 18:00–19:00 (Free admission, no reservation needed)">18:00〜19:00<span class="nw">（予約不要・入退場自由）</span></span>
+            </li>
+            <li class="timeline__row">
+              <span class="timeline__date" data-en="Venue">場所</span>
+              <span class="timeline__text" data-en="100BANCH 3F (3-27-1 Shibuya, Shibuya-ku, Tokyo)">100BANCH 3F<span class="nw">（〒150-0002 東京都渋谷区渋谷3-27-1）</span></span>
+            </li>
+            <li class="timeline__row">
+              <span class="timeline__date" data-en="Fee">料金</span>
+              <span class="timeline__text" data-en="Free (Audio guide requires reservation)">無料<span class="nw">（音声ガイド体験は事前予約制）</span></span>
             </li>
           </ul>
         </div>
 
         <div class="news-upcoming__desc">
-          <p class="prose" data-en="As a finalist with &quot;Listening to Painting,&quot; I will give the final pitch and take questions from the judges.">
-            「絵画を聴く」のファイナリストとして、最終ピッチ・質疑応答に登壇予定です。
+          <p class="prose" data-en="As you approach reproduced paintings in the venue, an audio guide automatically plays alongside ambient sounds. Walk from painting to painting and immerse yourself in the world of the artwork through sound. In the evening, the live performance &quot;Post-Classical Debussy&quot; will also be held, bringing Impressionist paintings and Debussy to life with violin, electronics, and EEG-synced visuals.">
+            会場に並ぶ複製画に近づくと、その絵の音声ガイドが環境音とともに自動で流れ出します。絵から絵へと歩きながら作品の世界に入り込む新たな鑑賞体験です。同日夕方には、印象派の絵画とドビュッシーをヴァイオリン・電子音・脳波同期映像で立ち上げるライブ「Post-Classical Debussy」も開催します。
           </p>
+
+          <a class="news-upcoming__apply" href="https://docs.google.com/forms/d/e/1FAIpQLScRJ3Y7HeH9bJucARmQ7volV9T1a4sllUvD-GNal-FnsDNkeQ/viewform?usp=dialog" target="_blank" rel="noopener">
+            <span data-en="Apply for the Audio Guide Experience">音声ガイド体験の申し込みフォーム</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <p class="news-upcoming__apply-note" data-en="The audio guide experience is by reservation only.">音声ガイド体験は予約制です。</p>
+
+          <div class="project-links">
+            <a href="listen-to-the-painting.html" data-en="View Event Details &amp; Program →">鑑賞会の詳細・プログラムを見る →</a>
+            <a href="https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E6%B8%8B%E8%B0%B73-27-1" target="_blank" rel="noopener" data-en="Venue Map (Google Maps) →">会場の地図 →</a>
+          </div>
         </div>
       </div>
     </article>
@@ -87,46 +115,9 @@
 
     <div class="news-list reveal-stagger">
 
-      <div class="news-item">
-        <span class="news-item__date">2026.11–12</span>
-        <span class="news-item__text" data-en="&quot;Listening to Painting&quot; was selected as a finalist for the Open Up ACTION for GOOD AWARDS 2026. The final presentation is scheduled for December 23, 2026 at Hamarikyu Asahi Small Hall.">「絵画を聴く」が、オープンアップ ACTION for GOOD AWARDS 2026のファイナリストに選出されました。2026年12月23日、浜離宮朝日小ホールでの最終選考会に登壇予定です。</span>
-      </div>
-
-      <div class="news-item">
-        <span class="news-item__date">2026.11.29</span>
-        <span class="news-item__text" data-en="Held a &quot;Listening to Painting&quot; appreciation workshop in collaboration with the Tokyo Association for the Blind.">公益社団法人東京都盲人福祉協会との連携により、「絵画を聴く」鑑賞ワークショップを実施しました。</span>
-      </div>
-
-      <a href="listen-to-the-painting.html" class="news-item">
-        <span class="news-item__date">2026.11.28</span>
-        <span class="news-item__text" data-en="Performed the live performance &quot;Post-Classical Debussy&quot; at 100BANCH 3F.">ライブパフォーマンス「Post-Classical Debussy」を100BANCH 3Fにて行いました。</span>
-        <span class="news-item__arrow" aria-hidden="true">→</span>
-      </a>
-
-      <a href="listen-to-the-painting.html" class="news-item">
-        <span class="news-item__date">2026.11.27</span>
-        <span class="news-item__text" data-en="Held &quot;Listening to Painting: A New Museum Audio Guide&quot; experience session at 100BANCH 3F.">「絵画を聴く」新たな美術館の音声ガイド体験会を100BANCH 3Fにて開催しました。</span>
-        <span class="news-item__arrow" aria-hidden="true">→</span>
-      </a>
-
-      <div class="news-item">
-        <span class="news-item__date">2026.11.21–22</span>
-        <span class="news-item__text" data-en="Exhibited at Takashimadaira (Itabashi, Tokyo).">高島平（東京都板橋区）にて展示を行いました。</span>
-      </div>
-
-      <div class="news-item">
-        <span class="news-item__date">2026.11.14–15</span>
-        <span class="news-item__text" data-en="Exhibition &amp; workshop at &quot;Troll in the Forest 2026&quot; Machinaka Momoshi Day (Suginami Ward Momoi No.4 Elementary School).">「トロールの森2026」まちなか・ももしデイにて展示＆ワークショップを行いました（杉並区立桃井第四小学校）。</span>
-      </div>
-
-      <div class="news-item">
-        <span class="news-item__date">2026.11.14</span>
-        <span class="news-item__text" data-en="Performed the live performance &quot;Post-Classical Debussy&quot; at Bigakko 4F Music Room (Performers: Marcy MIWA, SYIA, Jumpei Kaneko).">ライブパフォーマンス「Post-Classical Debussy」を美学校 4階 音楽室にて行いました（出演：Marcy MIWA、SYIA、金子淳平）。</span>
-      </div>
-
       <a href="https://newhope.g-mark.org/" target="_blank" rel="noopener" class="news-item">
         <span class="news-item__date">2026.10</span>
-        <span class="news-item__text" data-en="&quot;Listening to Painting&quot; was selected as an Honorable Mention at the Good Design New Hope Award 2026.">「絵画を聴く」が、GOOD DESIGN NEW HOPE AWARD 2026に入選しました。</span>
+        <span class="news-item__text" data-en="&quot;Listening to Painting&quot; was selected as an Honorable Mention at the Good Design New Hope Award 2026.">「絵画を聴く」が、グッドデザイン・ニューホープ賞2026に入選しました。</span>
       </a>
 
       <div class="news-item">
@@ -135,20 +126,10 @@
       </div>
 
       <a href="work-detail-otoato.html" class="news-item">
-        <span class="news-item__date">2026.09.19–23</span>
+        <span class="news-item__date">2026.09.21–27</span>
         <span class="news-item__text" data-en="Held the first solo exhibition &quot;OTOATO&quot; at GALLERY Kou+WITH (Suginami, Tokyo).">初個展「OTOATO」をGALLERY工+WITH（南阿佐ケ谷）にて開催しました。</span>
         <span class="news-item__arrow" aria-hidden="true">→</span>
       </a>
-
-      <div class="news-item">
-        <span class="news-item__date">2026.09</span>
-        <span class="news-item__text" data-en="Presented the paper &quot;Listening to Painting: Creating Appreciation Experiences and Dialogue through the Acoustic Extension of Paintings&quot; at the 31st Annual Conference of the Virtual Reality Society of Japan.">第31回日本バーチャルリアリティ学会大会にて論文「『絵画を聴く』 絵画の音響的拡張における鑑賞体験と対話の創出」を発表しました。</span>
-      </div>
-
-      <div class="news-item">
-        <span class="news-item__date">2026.08</span>
-        <span class="news-item__text" data-en="&quot;Listening to Painting&quot; was selected for the 12th SHIBUYA AWARDS 2026–27.">「絵画を聴く」が、第12回 SHIBUYA AWARDS 2026-27に入選しました。</span>
-      </div>
 
       <a href="index.html" class="news-item">
         <span class="news-item__date">2026.07</span>
