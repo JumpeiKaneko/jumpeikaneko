@@ -38,16 +38,3 @@
 .news-upcoming__info .timeline__date {
   white-space: nowrap;
 }
-
-/* 展示・登壇歴／受賞歴の見出しは、活動略歴の見出し（.heading__title）と同じ書体・大きさ */
-.timeline__label {
-  display: flex;
-  align-items: baseline;
-  gap: var(--space-3);
-  font-family: var(--font-display);
-  font-size: var(--fs-lg);
-  font-weight: 500;
-  letter-spacing: var(--ls-wide);
-  line-height: 1.4;
-  margin: 48px 0 16px;
-}
