@@ -22,14 +22,38 @@
   margin-left: 16px;
 }
 
-/* 本文の書体を統一し、日本語の改行を整える（見出しの書体は変えない） */
+/* 本文は、自己紹介（.prose）と同じ書体・大きさ・行間・色・字間にそろえる。日本語の改行も整える */
+.prose,
 .timeline__text,
 .news-item__text,
-.news-upcoming__info .timeline__text,
 .news-upcoming__desc .prose {
   font-family: var(--font-jp);
+  font-size: var(--fs-base);
+  line-height: var(--lh-body);
+  letter-spacing: var(--ls-jp);
+  color: var(--c-fg-soft);
   word-break: auto-phrase;
   text-wrap: pretty;
+}
+
+/* 今後の開催情報：これまでのお知らせ（.news-item）の並びに合わせる */
+.news-item--upcoming {
+  align-items: start;
+}
+
+.news-item__text > p + p {
+  margin-top: 8px;
+}
+
+.news-item__title {
+  font-size: var(--fs-md);
+  color: var(--c-fg);
+}
+
+.news-item__label {
+  display: inline-block;
+  min-width: 64px;
+  color: var(--c-gray);
 }
 
 /* 日付は途中で改行させない */
