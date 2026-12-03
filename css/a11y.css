@@ -22,3 +22,30 @@
 .heading + .timeline__label {
   margin-top: 0;
 }
+
+/* 英語の見出し（日本語見出しの右に小さく添える） */
+.timeline__label-en {
+  font-family: inherit;
+  font-size: var(--fs-xs);
+  letter-spacing: 0.05em;
+  color: var(--c-gray);
+  margin-left: 16px;
+}
+
+/* 本文の書体を統一し、日本語の改行を整える（見出しの書体は変えない） */
+.timeline__text,
+.timeline__label,
+.news-item__text,
+.news-upcoming__info .timeline__text,
+.news-upcoming__desc .prose {
+  font-family: var(--font-jp);
+  word-break: auto-phrase;
+  text-wrap: pretty;
+}
+
+/* 日付は途中で改行させない */
+.timeline__date,
+.news-item__date,
+.news-upcoming__info .timeline__date {
+  white-space: nowrap;
+}
