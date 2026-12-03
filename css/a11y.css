@@ -49,3 +49,13 @@
 .news-upcoming__info .timeline__date {
   white-space: nowrap;
 }
+
+/* 見出し（活動略歴 / Activities）と同じ書式に揃える */
+.timeline__label {
+  font-family: var(--font-display);
+  letter-spacing: var(--ls-wide);
+}
+
+.timeline__label .heading__en {
+  margin-left: 16px;
+}
