@@ -223,3 +223,42 @@ body[data-page="about"] .work-card {
     max-width: 240px;
   }
 }
+
+/* ---------- マーキー帯：動かさず、1回分のテキストを静かな1行で見せる ---------- */
+.marquee--static {
+  white-space: normal;
+  padding: var(--space-2) 0;
+}
+
+.marquee--static .marquee__track {
+  display: block;
+  animation: none;
+  transform: none;
+}
+
+/* ---------- トップ：肩書き（名前の下・導入文の上） ---------- */
+.hero__role {
+  margin-top: var(--space-2);
+  font-family: var(--font-en);
+  font-size: var(--fs-sm);
+  letter-spacing: var(--ls-wide);
+  color: var(--c-fg-soft);
+}
+
+/* 英語表示では名前の下の英字行が肩書きと重複するため隠す */
+html[lang="en"] .hero--compact .hero__title-en {
+  display: none;
+}
+
+/* トップ：3つの作品セクションの間隔を詰める（見出しと一覧を近づけ、セクション間は 8px 系の余白で区切る） */
+body[data-page="about"] .section .heading {
+  margin-bottom: var(--space-4);
+}
+
+body[data-page="about"] .section:not(.section--tight-top) {
+  padding-top: var(--space-5);
+}
+
+body[data-page="about"] .section {
+  padding-bottom: var(--space-3);
+}
