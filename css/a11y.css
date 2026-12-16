@@ -28,7 +28,6 @@
   letter-spacing: 0.02em;
   max-width: none;
   color: #1c1c24;
-  text-wrap: pretty;
 }
 
 .rq-list__text {
@@ -54,25 +53,6 @@
 }
 
 /* 今後の開催情報：これまでのお知らせ（.news-item）の並びに合わせる */
-.news-item--upcoming {
-  align-items: start;
-}
-
-.news-item__text > p + p {
-  margin-top: 8px;
-}
-
-.news-item__title {
-  font-size: var(--fs-md);
-  color: var(--c-fg);
-}
-
-.news-item__label {
-  display: inline-block;
-  min-width: 64px;
-  color: var(--c-gray);
-}
-
 /* 日付は途中で改行させない */
 .timeline__date,
 .news-item__date,
@@ -244,7 +224,7 @@ main {
 .work-grid {
   border: 0;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 56px 32px;
+  gap: 88px 48px;
 }
 
 .work-grid .work-card:not(.work-card--banner) {
@@ -321,7 +301,7 @@ main {
   .work-grid,
   body[data-page="about"] .work-grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 40px;
+    gap: 56px;
   }
 
   .work-grid .work-card--banner {
@@ -377,8 +357,8 @@ main {
 }
 
 .cv-profile__aside {
-  flex: 0 0 36%;
-  max-width: 380px;
+  flex: 0 0 40%;
+  max-width: 440px;
 }
 
 .cv-profile__photo {
@@ -435,7 +415,7 @@ body[data-page="cv"] .cv-profile__text .prose {
   .cv-profile__aside {
     flex: none;
     width: 100%;
-    max-width: 360px;
+    max-width: none;
   }
 
   .cv-profile__name {
@@ -718,7 +698,7 @@ body.work-detail main .wrap {
 .related__grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
+  gap: 36px;
 }
 
 .related-card {
@@ -816,14 +796,6 @@ html[lang="en"] .hero--compact .hero__title-en {
   grid-template-columns: 160px 1fr auto;
 }
 
-.news-item--upcoming {
-  grid-template-columns: 160px 1fr;
-}
-
-.news-item__title {
-  font-family: var(--font-display);
-}
-
 @media (max-width: 720px) {
   .hero--compact {
     padding-top: 40px;
@@ -834,13 +806,146 @@ html[lang="en"] .hero--compact .hero__title-en {
     padding-top: 56px;
   }
 
-  .news-item,
-  .news-item--upcoming {
+  .news-item {
     grid-template-columns: 1fr;
     gap: 8px;
   }
 }
 
-.news-item--upcoming {
-  border-bottom: 0;
+
+/* ---------- 追加：トップ冒頭の幅・CV 略歴のぶら下げ・スマホ最終調整 ---------- */
+.hero__content,
+.hero__intro {
+  max-width: none;
+}
+
+.br-pc {
+  display: inline;
+}
+
+body[data-page="cv"] .timeline__row {
+  padding: 3px 0 3px 1.2em;
+  text-indent: -1.2em;
+}
+
+@media (max-width: 480px) {
+  .related__grid {
+    gap: 24px;
+  }
+}
+
+@media (max-width: 720px) {
+  .br-pc {
+    display: none;
+  }
+
+  .prose,
+  .pickup__text,
+  .timeline__text,
+  .project-head__meta,
+  .apply-box__note,
+  .news-item,
+  .site-footer,
+  h1,
+  h2,
+  h3,
+  .hero__title,
+  .heading__title,
+  .project-head__title,
+  .pickup__title,
+  .apply-box__main {
+    word-break: normal;
+    text-wrap: wrap;
+  }
+
+  :root {
+    --gutter: 20px;
+    --fs-xs: 0.6875rem;
+    --fs-sm: 0.75rem;
+    --fs-base: 0.8125rem;
+    --fs-md: 0.875rem;
+    --lh-body: 1.85;
+  }
+
+  h1,
+  .project-head__title,
+  .hero__title {
+    font-size: 1.25rem !important;
+  }
+
+  h2,
+  .heading__title {
+    font-size: 1rem;
+  }
+
+  .prose,
+  .timeline__text,
+  .news-item__text,
+  .rq-list__text {
+    font-size: 0.8125rem;
+    line-height: 1.85;
+  }
+
+  .work-grid .work-card__title {
+    font-size: 0.9375rem;
+  }
+
+  .work-grid .work-card__tags {
+    font-size: 0.6875rem;
+  }
+
+  .work-grid .work-card__desc {
+    font-size: 0.75rem;
+    line-height: 1.7;
+  }
+
+  .cv-profile__name {
+    font-size: 1rem !important;
+  }
+
+  body[data-page="cv"] .cv-profile__text .prose {
+    font-size: 0.8125rem;
+    line-height: 1.85;
+  }
+
+  body[data-page="cv"] .heading__title {
+    font-size: 0.9375rem;
+  }
+
+  body[data-page="cv"] .timeline {
+    padding-left: 0;
+  }
+
+  body[data-page="cv"] .timeline__row {
+    display: grid;
+    grid-template-columns: 76px 1fr;
+    gap: 8px;
+    align-items: baseline;
+    padding: 6px 0;
+    text-indent: 0;
+    line-height: 1.75;
+  }
+
+  body[data-page="cv"] .timeline__row::before {
+    display: none;
+  }
+
+  body[data-page="cv"] .timeline__date {
+    margin-right: 0;
+    font-size: 0.75rem;
+  }
+
+  body[data-page="cv"] .timeline__text {
+    font-size: 0.75rem;
+    line-height: 1.75;
+  }
+
+  .hero__role,
+  .hero__sns a,
+  .all-works,
+  .work-detail .project-links a,
+  .related__sns a,
+  .news-item__date {
+    font-size: 0.75rem;
+  }
 }
