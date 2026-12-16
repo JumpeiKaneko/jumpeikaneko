@@ -93,8 +93,8 @@
 
 /* ---------- トップ：名前 → 導入文 → 作品グリッド ---------- */
 .hero--compact {
-  padding-top: var(--space-4);
-  padding-bottom: var(--space-2);
+  padding-top: 72px;
+  padding-bottom: 88px;
 }
 
 .hero--compact .hero__title-en {
@@ -116,6 +116,20 @@
   display: block;
   animation: none;
   transform: none;
+}
+
+/* 連番は表示せず、見出し・本文・写真の左端を1本の縦軸に揃える */
+.heading__num {
+  display: none;
+}
+
+.rq-list {
+  max-width: 660px;
+}
+
+.rq-list__item {
+  grid-template-columns: 32px 1fr;
+  gap: 16px;
 }
 
 /* ---------- 大見出し・英字ラベル・縦余白（近接の原則） ---------- */
@@ -143,7 +157,7 @@ h1 {
 }
 
 .section--tight-top {
-  padding-top: 32px;
+  padding-top: 40px;
 }
 
 .heading {
@@ -174,7 +188,15 @@ h1 {
 /* カードの外枠・外側パディングをなくし、画像の左端を見出し・本文と同じ縦ラインに揃える */
 .work-grid {
   border: 0;
-  gap: 56px 48px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 64px 40px;
+}
+
+@media (max-width: 991px) {
+  .work-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 48px 32px;
+  }
 }
 
 .work-grid .work-card:not(.work-card--banner) {
@@ -220,8 +242,6 @@ h1 {
 
 .work-grid .work-card__desc {
   margin-top: 16px;
-  padding-top: 12px;
-  border-top: 1px dotted var(--c-gray-light);
   font-size: 0.8125rem;
   line-height: 1.65;
   letter-spacing: 0.03em;
@@ -247,8 +267,6 @@ body[data-page="work"] .work-grid .work-card__desc {
 }
 
 .work-grid .work-card--banner .work-card__desc {
-  border-top: 0;
-  padding-top: 0;
   display: block;
   -webkit-line-clamp: unset;
 }
@@ -270,23 +288,11 @@ body[data-page="work"] .work-grid .work-card__desc {
 
 /* ---------- トップ：All Works 導線 ---------- */
 .all-works {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  min-height: 64px;
-  margin-top: 56px;
-  padding: 16px 0;
-  border-top: 1px solid var(--c-line-strong);
-  border-bottom: 1px solid var(--c-line-strong);
+  display: inline-block;
+  margin-top: 48px;
   font-family: var(--font-display);
-  font-size: 1rem;
+  font-size: 0.9375rem;
   letter-spacing: 0.08em;
-  transition: opacity 300ms var(--ease);
-}
-
-.all-works:hover {
-  opacity: 0.6;
 }
 
 .hero__sns {
@@ -296,22 +302,35 @@ body[data-page="work"] .work-grid .work-card__desc {
   margin-top: 16px;
 }
 
+.hero__sns a,
+.cv-profile__meta a,
+.related__sns a,
+.project-links a {
+  border-bottom: 0;
+  min-height: 0;
+  transition: opacity 300ms var(--ease);
+}
+
+.hero__sns a:hover,
+.cv-profile__meta a:hover,
+.related__sns a:hover,
+.project-links a:hover,
+.all-works:hover {
+  opacity: 0.5;
+}
+
 .hero__sns a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
   font-family: var(--font-en);
   font-size: var(--fs-sm);
   letter-spacing: 0.1em;
   color: var(--c-fg);
-  border-bottom: 1px solid var(--c-line-strong);
 }
 
 /* ---------- CV：写真ブロック ---------- */
 .cv-profile {
   display: grid;
   grid-template-columns: 220px 1fr;
-  gap: 40px;
+  gap: 64px;
   align-items: start;
 }
 
@@ -329,7 +348,7 @@ body[data-page="work"] .work-grid .work-card__desc {
 }
 
 .cv-profile__meta {
-  margin-top: 16px;
+  margin-top: 20px;
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -343,9 +362,7 @@ body[data-page="work"] .work-grid .work-card__desc {
 .cv-profile__meta a {
   display: inline-block;
   margin-right: 16px;
-  padding: 4px 0;
   color: var(--c-fg);
-  border-bottom: 1px solid var(--c-line-strong);
 }
 
 .cv-profile__text .prose {
@@ -382,22 +399,17 @@ body[data-page="work"] .work-grid .work-card__desc {
 
 .work-detail .project-links {
   margin-top: 24px;
-  gap: 8px 12px;
+  gap: 8px 24px;
 }
 
 .work-detail .project-links a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 16px;
-  border: 1px solid var(--c-line-strong);
-  border-radius: 2px;
+  border: 0;
+  padding: 0;
   letter-spacing: 0.06em;
 }
 
 .work-detail .project-links a:hover {
-  opacity: 1;
-  background: var(--c-surface);
+  opacity: 0.5;
 }
 
 .work-detail .project-media {
@@ -410,9 +422,6 @@ body[data-page="work"] .work-grid .work-card__desc {
 
 .audio-block {
   margin-top: 32px;
-  padding: 16px 0;
-  border-top: 1px dotted var(--c-gray-light);
-  border-bottom: 1px dotted var(--c-gray-light);
 }
 
 .audio-block__label {
@@ -447,14 +456,12 @@ body[data-page="work"] .work-grid .work-card__desc {
   transform: none;
 }
 
-.work-gallery-grid__item--wide {
-  grid-column: 1 / -1;
-}
-
 .work-gallery-grid__item img {
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
   cursor: zoom-in;
   background: var(--c-surface);
 }
@@ -500,6 +507,8 @@ body[data-page="work"] .work-grid .work-card__desc {
   display: block;
   max-width: 100%;
   max-height: calc(100vh - 160px);
+  aspect-ratio: auto;
+  object-fit: contain;
   margin: 0 auto;
 }
 
@@ -606,13 +615,9 @@ body[data-page="work"] .work-grid .work-card__desc {
 }
 
 .related__sns a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
   font-family: var(--font-en);
   font-size: var(--fs-sm);
   letter-spacing: 0.1em;
-  border-bottom: 1px solid var(--c-line-strong);
 }
 
 .work-detail .back-link {
@@ -664,4 +669,34 @@ body[data-page="work"] .work-grid .work-card__desc {
 /* 英語表示では名前の下の英字行が肩書きと重複するため隠す */
 html[lang="en"] .hero--compact .hero__title-en {
   display: none;
+}
+
+/* ---------- News：日付 160px ｜ 明朝タイトル・会場・説明 ---------- */
+.news-item {
+  grid-template-columns: 160px 1fr auto;
+}
+
+.news-item--upcoming {
+  grid-template-columns: 160px 1fr;
+}
+
+.news-item__title {
+  font-family: var(--font-display);
+}
+
+@media (max-width: 720px) {
+  .hero--compact {
+    padding-top: 40px;
+    padding-bottom: 56px;
+  }
+
+  .news-item,
+  .news-item--upcoming {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
+
+.news-item--upcoming {
+  border-bottom: 0;
 }
