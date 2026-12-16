@@ -1,25 +1,14 @@
 /* =========================================================
-   a11y.css — フォーカス表示のみ（デジタル庁デザインシステムの基準に準拠）
-   文字サイズ・余白・レイアウトは style.css の定義をそのまま使う。
+   a11y.css — 可読性とレイアウトの調整（デジタル庁デザインシステムの基準に準拠）
+   style.css は YMAA 提出ページが単独で読むため変更しない。
+   このファイルは style.css の変数（--space-*, --fs-*, --c-*）を使い、
+   ブレークポイントは style.css に合わせて 991px / 720px / 480px の3段で揃える。
+   余白は 8px の倍数。色・書体は style.css の定義をそのまま使う。
    ========================================================= */
 
 :focus-visible {
   outline: 2px solid var(--c-fg);
   outline-offset: 3px;
-}
-
-/* 直前の .heading が 80px の下余白を持つため、最初の見出しは上余白を重ねない */
-.heading + .timeline__label {
-  margin-top: 0;
-}
-
-/* 英語の見出し（日本語見出しの右に小さく添える） */
-.timeline__label-en {
-  font-family: inherit;
-  font-size: var(--fs-xs);
-  letter-spacing: 0.05em;
-  color: var(--c-gray);
-  margin-left: 16px;
 }
 
 /* 本文は、自己紹介（.prose）と同じ書体・大きさ・行間・色・字間にそろえる。日本語の改行も整える */
@@ -61,4 +50,176 @@
 .news-item__date,
 .news-upcoming__info .timeline__date {
   white-space: nowrap;
+}
+
+/* ---------- スマホ幅（720px 以下）：本文 16px・補助 12〜13px・左右余白 24px・行間 1.8 ---------- */
+@media (max-width: 720px) {
+  :root {
+    --gutter: 24px;
+    --fs-xs: 0.75rem;
+    --fs-sm: 0.8125rem;
+    --fs-base: 1rem;
+    --fs-md: 1.0625rem;
+    --lh-body: 1.8;
+  }
+}
+
+/* ---------- メタ情報（年・形態・場所・撮影者）を全ページで同じ体裁に ---------- */
+.project-head__meta,
+.photo-stream__cap,
+.work-credit {
+  line-height: var(--lh-tight);
+}
+
+.work-credit {
+  margin-top: var(--space-4);
+  font-size: var(--fs-xs);
+}
+
+/* ---------- トップ：名前 → 導入文 → 作品グリッド ---------- */
+.hero--compact {
+  padding-top: var(--space-4);
+  padding-bottom: var(--space-2);
+}
+
+.hero--compact .hero__title-en {
+  margin-top: var(--space-1);
+}
+
+.hero__intro {
+  max-width: var(--maxw-text);
+  margin-top: var(--space-3);
+}
+
+/* ---------- 作品カード（トップ・Work 一覧）：画像 → 作品名 → 年・形態 ---------- */
+.work-grid .work-card {
+  gap: 0;
+}
+
+.work-grid .work-card__media {
+  margin-bottom: var(--space-2);
+}
+
+.work-grid .work-card__title {
+  line-height: 1.5;
+  word-break: auto-phrase;
+  text-wrap: balance;
+}
+
+.work-grid .work-card__tags {
+  margin-top: var(--space-1);
+  flex-wrap: wrap;
+  gap: 0 var(--space-2);
+  line-height: var(--lh-tight);
+}
+
+.work-grid .work-card__desc {
+  margin-top: var(--space-2);
+}
+
+.work-grid .work-card--banner .work-card__tags {
+  margin-top: 0;
+  margin-bottom: var(--space-1);
+}
+
+body[data-page="about"] .work-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+body[data-page="about"] .work-card {
+  padding: var(--space-3);
+}
+
+@media (max-width: 991px) {
+  body[data-page="about"] .work-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .hero--compact {
+    padding-top: var(--space-4);
+  }
+
+  .work-grid .work-card,
+  body[data-page="about"] .work-card {
+    padding: var(--space-2);
+  }
+
+  .work-grid .work-card__media {
+    margin-bottom: var(--space-2);
+  }
+
+  .work-grid .work-card__title {
+    font-size: var(--fs-base);
+  }
+
+  /* 年・形態は字間を詰めて、2列でも2行以内に収める */
+  .work-grid .work-card__tags {
+    letter-spacing: 0.06em;
+    gap: 0 var(--space-1);
+  }
+
+  /* スマホは2列のまま。文字が潰れないよう、カード内の余白を詰める */
+  body[data-page="about"] .work-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* 長い書名・論文名・英単語が画面外にはみ出さないよう折り返す */
+  .news-item > *,
+  .timeline__row > *,
+  .work-card > * {
+    min-width: 0;
+  }
+
+  .news-item__text,
+  .timeline__text,
+  .work-card__title,
+  .prose {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 480px) {
+  body[data-page="about"] .work-card {
+    padding: var(--space-1) var(--space-1) var(--space-2);
+  }
+
+  body[data-page="about"] .work-grid .work-card__media {
+    margin-bottom: var(--space-1);
+  }
+
+  body[data-page="about"] .work-grid .work-card__title {
+    font-size: 0.9375rem;
+  }
+}
+
+/* ---------- CV：写真 + プロフィール文 ---------- */
+.cv-profile {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.cv-profile__photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--c-surface);
+}
+
+.cv-profile__text .prose {
+  max-width: var(--maxw-text);
+}
+
+@media (max-width: 720px) {
+  .cv-profile {
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+
+  .cv-profile__photo {
+    max-width: 240px;
+  }
 }
