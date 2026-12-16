@@ -130,8 +130,9 @@ function initRevealOnScroll() {
       });
     },
     {
-      threshold: 0.12,
-      rootMargin: "0px 0px -8% 0px",
+      // 縦長のコンテナ（写真が多いギャラリー等）でも、画面端に入った時点で確実に表示する
+      threshold: 0,
+      rootMargin: "0px 0px 80px 0px",
     }
   );
 
@@ -255,3 +256,73 @@ function initWatermarkCount() {
 
   marks.forEach((el) => observer.observe(el));
 }
+
+
+/* 作品詳細：ギャラリーの軽量ライトボックス（依存なし） --------------- */
+(function initLightbox() {
+  const imgs = Array.from(document.querySelectorAll(".work-gallery-grid img"));
+  if (!imgs.length) return;
+
+  const box = document.createElement("div");
+  box.className = "lightbox";
+  box.hidden = true;
+  box.setAttribute("role", "dialog");
+  box.setAttribute("aria-modal", "true");
+  box.setAttribute("aria-label", "Photo viewer");
+  box.innerHTML =
+    '<button type="button" class="lightbox__btn lightbox__close" aria-label="Close">\u00d7</button>' +
+    '<button type="button" class="lightbox__btn lightbox__prev" aria-label="Previous">\u2039</button>' +
+    '<figure class="lightbox__fig"><img alt=""><figcaption></figcaption></figure>' +
+    '<button type="button" class="lightbox__btn lightbox__next" aria-label="Next">\u203a</button>';
+  document.body.appendChild(box);
+
+  const view = box.querySelector(".lightbox__fig img");
+  const cap = box.querySelector("figcaption");
+  let index = 0;
+  let opener = null;
+
+  const show = (i) => {
+    index = (i + imgs.length) % imgs.length;
+    const src = imgs[index];
+    view.src = src.currentSrc || src.src;
+    view.alt = src.alt;
+    const fc = src.parentElement.querySelector("figcaption");
+    cap.textContent = fc ? fc.textContent : "";
+  };
+  const open = (i) => {
+    opener = document.activeElement;
+    show(i);
+    box.hidden = false;
+    document.documentElement.classList.add("lightbox-open");
+    box.querySelector(".lightbox__close").focus();
+  };
+  const close = () => {
+    box.hidden = true;
+    document.documentElement.classList.remove("lightbox-open");
+    if (opener) opener.focus();
+  };
+
+  imgs.forEach((img, i) => {
+    img.tabIndex = 0;
+    img.setAttribute("role", "button");
+    img.addEventListener("click", () => open(i));
+    img.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        open(i);
+      }
+    });
+  });
+  box.addEventListener("click", (e) => {
+    if (e.target === box) close();
+  });
+  box.querySelector(".lightbox__close").addEventListener("click", close);
+  box.querySelector(".lightbox__prev").addEventListener("click", () => show(index - 1));
+  box.querySelector(".lightbox__next").addEventListener("click", () => show(index + 1));
+  document.addEventListener("keydown", (e) => {
+    if (box.hidden) return;
+    if (e.key === "Escape") close();
+    if (e.key === "ArrowLeft") show(index - 1);
+    if (e.key === "ArrowRight") show(index + 1);
+  });
+})();

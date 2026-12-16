@@ -9,9 +9,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+Antique:wght@400;500;700&family=Zen+Old+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=41">
-<link rel="stylesheet" href="css/a11y.css?v=2">
+<link rel="stylesheet" href="css/a11y.css?v=3">
 </head>
-<body data-page="work">
+<body data-page="work" class="work-detail">
 
 <header class="site-header">
   <div class="wrap site-header__row">
@@ -41,23 +41,23 @@
     <p class="project-head__eyebrow">Work — 2026</p>
     <h1 class="project-head__title" data-scramble data-en="Reunir">Reunir</h1>
     <div class="project-head__meta">
+      <span data-en="<strong>Year</strong> 2026"><strong>年</strong> 2026</span>
+    </div>
+    <div class="project-head__meta">
       <span data-en="<strong>Format</strong> ZINE / Exhibition"><strong>形態</strong> ZINE / Exhibition</span>
     </div>
     <div class="project-head__meta">
       <span data-en="2026.9.18 ZINE published&lt;span class=&quot;meta-sep&quot;&gt; / &lt;/span&gt;&lt;span class=&quot;meta-tail&quot;&gt;2026.11.21&#8211;22 time spot Takashimadaira&lt;/span&gt;">2026.9.18 ZINE発行<span class="meta-sep"> ／ </span><span class="meta-tail">2026.11.21–22 time spot 高島平</span></span>
     </div>
-  </section>
-
-  <div class="marquee marquee--static">
-    <div class="marquee__track">
-      <span>Reunir<em>／</em>鏡理吾<em>／</em>高島平団地<em>／</em>ZINE</span>
+      <div class="project-links">
+      <a href="https://www.instagram.com/jumpei.kaneko" target="_blank" rel="noopener" data-en="Instagram ↗">Instagram ↗</a>
     </div>
-  </div>
+  </section>
 
 
   <div class="wrap">
     <div class="project-media project-media--full img-wipe reveal">
-      <img src="images/reunir-01.jpg" alt="高島平の風景" loading="lazy">
+      <img src="images/reunir-cover.jpg" alt="高島平の風景" loading="lazy">
     </div>
   </div>
 
@@ -119,22 +119,39 @@
       <span class="heading__en">Photos</span>
     </div>
 
-    <div class="photo-stream reveal-stagger">
-      <div class="photo-stream__item img-wipe"><img src="images/reunir-02.jpg" alt="ZINE『Reunir』" loading="lazy"><p class="photo-stream__cap">写真：二瓶雄太</p></div>
-      <div class="photo-stream__item img-wipe"><img src="images/reunir-03.jpg" alt="高島平の風景" loading="lazy"><p class="photo-stream__cap">写真：鏡理吾</p></div>
-      <div class="photo-stream__item img-wipe"><img src="images/reunir-04.jpg" alt="高島平団地" loading="lazy"><p class="photo-stream__cap">写真：鏡理吾</p></div>
-      <div class="photo-stream__item img-wipe"><img src="images/reunir-05.jpg" alt="商店街" loading="lazy"><p class="photo-stream__cap">写真：鏡理吾</p></div>
-      <div class="photo-stream__item img-wipe"><img src="images/reunir-06.jpg" alt="蟻" loading="lazy"><p class="photo-stream__cap">写真：鏡理吾</p></div>
-      <div class="photo-stream__item img-wipe"><img src="images/reunir-07.jpg" alt="展示会場の入口" loading="lazy"><p class="photo-stream__cap">写真：井上国太郎</p></div>
-      <div class="photo-stream__item img-wipe"><img src="images/reunir-08.jpg" alt="展示会場の内部" loading="lazy"><p class="photo-stream__cap">写真：井上国太郎</p></div>
-      <div class="photo-stream__item img-wipe photo-stream__item--portrait"><img src="images/reunir-09.jpg" alt="展示の様子" loading="lazy"><p class="photo-stream__cap">写真：二瓶雄太</p></div>
-      <div class="photo-stream__item img-wipe photo-stream__item--portrait"><img src="images/reunir-10.jpg" alt="フライヤー" loading="lazy"><p class="photo-stream__cap">デザイン：二瓶雄太</p></div>
+    <div class="work-gallery-grid">
+      <figure class="work-gallery-grid__item work-gallery-grid__item--wide"><img src="images/reunir-01.jpg" alt="高島平の風景" width="1618" height="1072" loading="lazy"></figure>
+      <figure class="work-gallery-grid__item"><img src="images/reunir-03.jpg" alt="高島平の風景" width="1600" height="1060" loading="lazy"><figcaption>写真：鏡理吾</figcaption></figure>
+      <figure class="work-gallery-grid__item"><img src="images/reunir-04.jpg" alt="高島平団地" width="1600" height="1060" loading="lazy"><figcaption>写真：鏡理吾</figcaption></figure>
+      <figure class="work-gallery-grid__item"><img src="images/reunir-05.jpg" alt="商店街" width="1600" height="1060" loading="lazy"><figcaption>写真：鏡理吾</figcaption></figure>
+      <figure class="work-gallery-grid__item"><img src="images/reunir-06.jpg" alt="蟻" width="1600" height="1060" loading="lazy"><figcaption>写真：鏡理吾</figcaption></figure>
+      <figure class="work-gallery-grid__item"><img src="images/reunir-07.jpg" alt="展示会場の入口" width="2000" height="1124" loading="lazy"><figcaption>写真：井上国太郎</figcaption></figure>
+      <figure class="work-gallery-grid__item"><img src="images/reunir-08.jpg" alt="展示会場の内部" width="2000" height="1124" loading="lazy"><figcaption>写真：井上国太郎</figcaption></figure>
+      <figure class="work-gallery-grid__item work-gallery-grid__item--portrait"><img src="images/reunir-09.jpg" alt="展示の様子" width="1200" height="1800" loading="lazy"><figcaption>写真：二瓶雄太</figcaption></figure>
+      <figure class="work-gallery-grid__item work-gallery-grid__item--portrait"><img src="images/reunir-10.jpg" alt="フライヤー" width="1200" height="1590" loading="lazy"><figcaption>デザイン：二瓶雄太</figcaption></figure>
     </div>
   </section>
 
   <p class="prose wrap work-credit">
     写真：鏡理吾（トップ画像）、鏡理吾・二瓶雄太・井上国太郎（各写真に記載）
   </p>
+
+  <section class="related wrap">
+    <p class="related__label" data-en="Related Works">Related Works</p>
+    <div class="related__grid">
+        <a href="work-detail-dustchute.html" class="related-card">
+          <img src="strip/dustchute-01.jpg" alt="" loading="lazy" decoding="async">
+          <span class="related-card__title" data-en="Beyond the Dust Chute">ダストシュートの向こう</span>
+        </a>
+        <a href="work-detail-paper.html" class="related-card">
+          <img src="images/conference-01.jpg" alt="" loading="lazy" decoding="async">
+          <span class="related-card__title" data-en="Paper: &amp;quot;Listening to Paintings&amp;quot;">論文「絵画を聴く」</span>
+        </a>
+    </div>
+    <p class="related__sns">
+        <a href="https://www.instagram.com/jumpei.kaneko" target="_blank" rel="noopener">Instagram ↗</a>
+    </p>
+  </section>
 
   <a href="work.html" class="back-link wrap">← Back to Work</a>
 
@@ -151,6 +168,6 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=10"></script>
+<script src="js/main.js?v=11"></script>
 </body>
 </html>

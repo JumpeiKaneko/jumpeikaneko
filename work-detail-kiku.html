@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+Antique:wght@400;500;700&family=Zen+Old+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=41">
-<link rel="stylesheet" href="css/a11y.css?v=2">
+<link rel="stylesheet" href="css/a11y.css?v=3">
 <style>
 /* クリックで動画になるサムネイル（work-detail-kiku.html の最上部画像） */
 .video-thumb {
@@ -103,7 +103,7 @@
 }
 </style>
 </head>
-<body data-page="work">
+<body data-page="work" class="work-detail">
 
 <header class="site-header">
   <div class="wrap site-header__row">
@@ -135,6 +135,9 @@
     <p class="project-head__eyebrow">Work — 2026</p>
     <h1 class="project-head__title" data-scramble data-en="Listening to Painting">絵画を聴く</h1>
     <div class="project-head__meta">
+      <span data-en="<strong>Year</strong> 2026"><strong>年</strong> 2026</span>
+    </div>
+    <div class="project-head__meta">
       <span data-en="<strong>Format</strong> Sound Installation"><strong>形態</strong> Sound Installation</span>
       <span data-en="<strong>Presented</strong> 2026.05 ASIBA Creative League Cohort 4 Midterm Demo Day"><strong>発表</strong> 2026.05 ASIBA Creative League 4期 MIDTERM DEMO DAY</span>
     </div>
@@ -146,14 +149,11 @@
       <a href="https://league.asiba.or.jp/projects/kaiga-wo-kiku" target="_blank" rel="noopener" data-en="ASIBA Creative League Project Page">ASIBA Creative Leagueプロジェクトページ</a>
       <a href="https://youtu.be/ELzo0LzzNOQ" target="_blank" rel="noopener" data-en="Project Video">プロジェクト動画</a>
       <a href="work-detail-kikue.html" data-en="See related workshop &quot;Making a Painting to Listen To&quot; →">関連ワークショップ「聴く絵画をつくる」を見る →</a>
+      <a href="https://jumpeikaneko.github.io/listening-to-paintings/" target="_blank" rel="noopener" data-en="Web Experience">Web体験</a>
+      <a href="https://www.instagram.com/jumpei.kaneko" target="_blank" rel="noopener" data-en="Instagram ↗">Instagram ↗</a>
+      <a href="https://soundcloud.com/lt1jsa0m3wbn" target="_blank" rel="noopener" data-en="SoundCloud ↗">SoundCloud ↗</a>
     </div>
   </section>
-
-  <div class="marquee marquee--static">
-    <div class="marquee__track">
-      <span>絵画を聴く<em>／</em>Listening to Paintings<em>／</em>Sound Installation<em>／</em>ASIBA Creative League 4th</span>
-    </div>
-  </div>
 
   <div class="wrap">
     <div class="project-media project-media--full img-wipe reveal video-thumb" data-video-id="ELzo0LzzNOQ" role="button" tabindex="0" aria-label="プロジェクト動画を再生">
@@ -195,6 +195,7 @@
         <span class="rq-list__text" data-en="Media and emotion &#8212; exploring what feelings and emotions people can direct toward &quot;sound&quot; as it becomes digitized.">メディアとエモーション — デジタル化する「音」に対して、人間がどのような想いやエモーションを馳せることができるのかを探求する。</span>
       </div>
     </div>
+    <div class="embed embed--video"><iframe referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/ELzo0LzzNOQ" title="絵画を聴く" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
   </section>
 
   <!-- 作品について -->
@@ -221,9 +222,6 @@
       </p>
     </div>
 
-    <div class="embed reveal">
-      <iframe referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/ELzo0LzzNOQ" title="絵画を聴く" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-    </div>
   </section>
 
   <!-- Photo stream -->
@@ -234,16 +232,16 @@
       <span class="heading__en">Photos</span>
     </div>
 
-    <div class="photo-stream reveal-stagger">
-      <div class="photo-stream__item img-wipe"><img src="images/kiku-02.jpg" alt="振動スピーカーのディテール" loading="lazy"></div>
-      <div class="photo-stream__item img-wipe"><img src="images/kiku-03.jpg" alt="モネの絵の前で説明する様子" loading="lazy"></div>
-      <div class="photo-stream__item img-wipe"><img src="images/kiku-04.jpg" alt="斜めから見たインスタレーション" loading="lazy"></div>
-      <div class="photo-stream__item img-wipe"><img src="images/kiku-05.jpg" alt="Max/MSPを用いた制作風景" loading="lazy"></div>
-      <div class="photo-stream__item img-wipe"><img src="images/kiku-06.jpg" alt="Unity上における音源の3D配置" loading="lazy"></div>
-      <div class="photo-stream__item img-wipe"><img src="images/kiku-07.jpg" alt="展示を撮影する様子" loading="lazy"></div>
-      <div class="photo-stream__item img-wipe"><img src="images/kiku-08.jpg" alt="ASIBA DEMO DAY 会場の様子" loading="lazy"></div>
-      <div class="photo-stream__item img-wipe"><img src="images/kiku-09.jpg" alt="振動スピーカーの端子" loading="lazy"></div>
-      <div class="photo-stream__item img-wipe"><img src="images/kiku-10.jpg" alt="タイトルカード" loading="lazy"></div>
+    <div class="work-gallery-grid">
+      <figure class="work-gallery-grid__item work-gallery-grid__item--portrait"><img src="images/kiku-02.jpg" alt="振動スピーカーのディテール" width="1330" height="2000" loading="lazy"></figure>
+      <figure class="work-gallery-grid__item"><img src="images/kiku-03.jpg" alt="モネの絵の前で説明する様子" width="2000" height="1330" loading="lazy"></figure>
+      <figure class="work-gallery-grid__item"><img src="images/kiku-04.jpg" alt="斜めから見たインスタレーション" width="910" height="910" loading="lazy"></figure>
+      <figure class="work-gallery-grid__item"><img src="images/kiku-05.jpg" alt="Max/MSPを用いた制作風景" width="800" height="446" loading="lazy"></figure>
+      <figure class="work-gallery-grid__item"><img src="images/kiku-06.jpg" alt="Unity上における音源の3D配置" width="2932" height="1794" loading="lazy"></figure>
+      <figure class="work-gallery-grid__item"><img src="images/kiku-07.jpg" alt="展示を撮影する様子" width="2000" height="1330" loading="lazy"></figure>
+      <figure class="work-gallery-grid__item"><img src="images/kiku-08.jpg" alt="ASIBA DEMO DAY 会場の様子" width="2000" height="1330" loading="lazy"></figure>
+      <figure class="work-gallery-grid__item"><img src="images/kiku-09.jpg" alt="振動スピーカーの端子" width="2000" height="1330" loading="lazy"></figure>
+      <figure class="work-gallery-grid__item"><img src="images/kiku-10.jpg" alt="タイトルカード" width="800" height="443" loading="lazy"></figure>
     </div>
   </section>
 
@@ -264,6 +262,24 @@
         <a href="work-detail-sen.html" data-en="Listening to Lines →">線を聴く →</a>
       </div>
     </div>
+  </section>
+
+  <section class="related wrap">
+    <p class="related__label" data-en="Related Works">Related Works</p>
+    <div class="related__grid">
+        <a href="work-detail-kikue.html" class="related-card">
+          <img src="strip/kikue-06.jpg" alt="" loading="lazy" decoding="async">
+          <span class="related-card__title" data-en="Making a Painting to Listen To">聴く絵画をつくる</span>
+        </a>
+        <a href="work-detail-sen.html" class="related-card">
+          <img src="strip/sen-01.jpg" alt="" loading="lazy" decoding="async">
+          <span class="related-card__title" data-en="Listening to Lines">線を聴く</span>
+        </a>
+    </div>
+    <p class="related__sns">
+        <a href="https://www.instagram.com/jumpei.kaneko" target="_blank" rel="noopener">Instagram ↗</a>
+        <a href="https://soundcloud.com/lt1jsa0m3wbn" target="_blank" rel="noopener">SoundCloud ↗</a>
+    </p>
   </section>
 
   <a href="work.html" class="back-link wrap">← Back to Work</a>
@@ -326,6 +342,6 @@
   });
 })();
 </script>
-<script src="js/main.js?v=10"></script>
+<script src="js/main.js?v=11"></script>
 </body>
 </html>

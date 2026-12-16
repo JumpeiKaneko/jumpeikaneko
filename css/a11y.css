@@ -17,12 +17,27 @@
 .news-item__text,
 .news-upcoming__desc .prose {
   font-family: var(--font-jp);
-  font-size: var(--fs-base);
-  line-height: var(--lh-body);
-  letter-spacing: var(--ls-jp);
+  font-size: 0.9375rem;
+  line-height: 1.8;
+  letter-spacing: 0.035em;
+  max-width: 660px;
   color: var(--c-fg-soft);
   word-break: auto-phrase;
   text-wrap: pretty;
+}
+
+.prose + .prose {
+  margin-top: 1.25em;
+}
+
+@media (max-width: 720px) {
+  .prose,
+  .timeline__text,
+  .news-item__text,
+  .news-upcoming__desc .prose {
+    font-size: 0.95rem;
+    line-height: 1.75;
+  }
 }
 
 /* 今後の開催情報：これまでのお知らせ（.news-item）の並びに合わせる */
@@ -91,139 +106,6 @@
   margin-top: var(--space-3);
 }
 
-/* ---------- 作品カード（トップ・Work 一覧）：画像 → 作品名 → 年・形態 ---------- */
-.work-grid .work-card {
-  gap: 0;
-}
-
-.work-grid .work-card__media {
-  margin-bottom: var(--space-2);
-}
-
-.work-grid .work-card__title {
-  line-height: 1.5;
-  word-break: auto-phrase;
-  text-wrap: balance;
-}
-
-.work-grid .work-card__tags {
-  margin-top: var(--space-1);
-  flex-wrap: wrap;
-  gap: 0 var(--space-2);
-  line-height: var(--lh-tight);
-}
-
-.work-grid .work-card__desc {
-  margin-top: var(--space-2);
-}
-
-.work-grid .work-card--banner .work-card__tags {
-  margin-top: 0;
-  margin-bottom: var(--space-1);
-}
-
-body[data-page="about"] .work-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-body[data-page="about"] .work-card {
-  padding: var(--space-3);
-}
-
-@media (max-width: 991px) {
-  body[data-page="about"] .work-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 720px) {
-  .hero--compact {
-    padding-top: var(--space-4);
-  }
-
-  .work-grid .work-card,
-  body[data-page="about"] .work-card {
-    padding: var(--space-2);
-  }
-
-  .work-grid .work-card__media {
-    margin-bottom: var(--space-2);
-  }
-
-  .work-grid .work-card__title {
-    font-size: var(--fs-base);
-  }
-
-  /* 年・形態は字間を詰めて、2列でも2行以内に収める */
-  .work-grid .work-card__tags {
-    letter-spacing: 0.06em;
-    gap: 0 var(--space-1);
-  }
-
-  /* スマホは2列のまま。文字が潰れないよう、カード内の余白を詰める */
-  body[data-page="about"] .work-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  /* 長い書名・論文名・英単語が画面外にはみ出さないよう折り返す */
-  .news-item > *,
-  .timeline__row > *,
-  .work-card > * {
-    min-width: 0;
-  }
-
-  .news-item__text,
-  .timeline__text,
-  .work-card__title,
-  .prose {
-    overflow-wrap: anywhere;
-  }
-}
-
-@media (max-width: 480px) {
-  body[data-page="about"] .work-card {
-    padding: var(--space-1) var(--space-1) var(--space-2);
-  }
-
-  body[data-page="about"] .work-grid .work-card__media {
-    margin-bottom: var(--space-1);
-  }
-
-  body[data-page="about"] .work-grid .work-card__title {
-    font-size: 0.9375rem;
-  }
-}
-
-/* ---------- CV：写真 + プロフィール文 ---------- */
-.cv-profile {
-  display: grid;
-  grid-template-columns: 240px 1fr;
-  gap: var(--space-4);
-  align-items: start;
-}
-
-.cv-profile__photo {
-  display: block;
-  width: 100%;
-  height: auto;
-  background: var(--c-surface);
-}
-
-.cv-profile__text .prose {
-  max-width: var(--maxw-text);
-}
-
-@media (max-width: 720px) {
-  .cv-profile {
-    grid-template-columns: 1fr;
-    gap: var(--space-3);
-  }
-
-  .cv-profile__photo {
-    max-width: 240px;
-  }
-}
-
 /* ---------- マーキー帯：動かさず、1回分のテキストを静かな1行で見せる ---------- */
 .marquee--static {
   white-space: normal;
@@ -236,29 +118,550 @@ body[data-page="about"] .work-card {
   transform: none;
 }
 
-/* ---------- トップ：肩書き（名前の下・導入文の上） ---------- */
-.hero__role {
-  margin-top: var(--space-2);
+/* ---------- 大見出し・英字ラベル・縦余白（近接の原則） ---------- */
+.project-head__title,
+h1 {
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+}
+
+.project-head__eyebrow,
+.work-card__tags,
+.heading__en {
+  letter-spacing: 0.14em;
+}
+
+.project-head {
+  padding-top: 48px;
+  padding-bottom: 28px;
+}
+
+.section {
+  padding-top: 64px;
+  padding-bottom: 64px;
+}
+
+.section--tight-top {
+  padding-top: 32px;
+}
+
+.heading {
+  margin-bottom: 28px;
+}
+
+@media (max-width: 720px) {
+  .project-head {
+    padding-top: 32px;
+    padding-bottom: 20px;
+  }
+
+  .section {
+    padding-top: 44px;
+    padding-bottom: 44px;
+  }
+
+  .section--tight-top {
+    padding-top: 24px;
+  }
+
+  .heading {
+    margin-bottom: 24px;
+  }
+}
+
+/* ---------- 作品カード（トップ・Work 一覧）：16:10 サムネ → 題名 → 年・形式 → 点線 → 抜粋 ---------- */
+/* カードの外枠・外側パディングをなくし、画像の左端を見出し・本文と同じ縦ラインに揃える */
+.work-grid {
+  border: 0;
+  gap: 56px 48px;
+}
+
+.work-grid .work-card:not(.work-card--banner) {
+  border: 0;
+  padding: 0;
+  gap: 0;
+  background: none;
+  min-width: 0;
+}
+
+.work-grid .work-card:not(.work-card--banner):hover {
+  background: none;
+}
+
+.work-grid .work-card__media {
+  aspect-ratio: 16 / 10;
+  margin-bottom: 16px;
+}
+
+.work-grid .work-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.work-grid .work-card__title {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  word-break: auto-phrase;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.work-grid .work-card__tags {
+  margin-top: 8px;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  line-height: 1.6;
+}
+
+.work-grid .work-card__desc {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px dotted var(--c-gray-light);
+  font-size: 0.8125rem;
+  line-height: 1.65;
+  letter-spacing: 0.03em;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+}
+
+body[data-page="work"] .work-grid .work-card__desc {
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.work-grid .work-card--banner {
+  padding: 32px;
+}
+
+.work-grid .work-card--banner .work-card__tags {
+  margin-top: 0;
+  margin-bottom: 8px;
+}
+
+.work-grid .work-card--banner .work-card__desc {
+  border-top: 0;
+  padding-top: 0;
+  display: block;
+  -webkit-line-clamp: unset;
+}
+
+.work-grid--banner {
+  margin-bottom: 0;
+}
+
+@media (max-width: 720px) {
+  .work-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+
+  .work-grid .work-card--banner {
+    padding: 24px;
+  }
+}
+
+/* ---------- トップ：All Works 導線 ---------- */
+.all-works {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 64px;
+  margin-top: 56px;
+  padding: 16px 0;
+  border-top: 1px solid var(--c-line-strong);
+  border-bottom: 1px solid var(--c-line-strong);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  transition: opacity 300ms var(--ease);
+}
+
+.all-works:hover {
+  opacity: 0.6;
+}
+
+.hero__sns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-top: 16px;
+}
+
+.hero__sns a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-family: var(--font-en);
   font-size: var(--fs-sm);
-  letter-spacing: var(--ls-wide);
+  letter-spacing: 0.1em;
+  color: var(--c-fg);
+  border-bottom: 1px solid var(--c-line-strong);
+}
+
+/* ---------- CV：写真ブロック ---------- */
+.cv-profile {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.cv-profile__photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 18%;
+  border: 1px solid rgba(20, 20, 26, 0.08);
+  border-radius: 2px;
+  filter: brightness(1.04) contrast(1.02);
+  background: var(--c-surface);
+}
+
+.cv-profile__meta {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: var(--font-en);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.1em;
+  line-height: 1.7;
+  color: var(--c-gray);
+}
+
+.cv-profile__meta a {
+  display: inline-block;
+  margin-right: 16px;
+  padding: 4px 0;
+  color: var(--c-fg);
+  border-bottom: 1px solid var(--c-line-strong);
+}
+
+.cv-profile__text .prose {
+  max-width: 660px;
+}
+
+@media (max-width: 720px) {
+  .cv-profile {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .cv-profile__aside {
+    max-width: 220px;
+  }
+}
+
+/* ---------- 作品詳細（body.work-detail のみ） ---------- */
+.work-detail .project-head__meta {
+  margin-top: 8px;
+  gap: 4px 24px;
+  line-height: 1.7;
+}
+
+.work-detail .project-head__meta:first-of-type {
+  margin-top: 24px;
+}
+
+.work-detail .project-head__meta strong {
+  display: inline-block;
+  min-width: 5.5em;
+  letter-spacing: 0.1em;
+}
+
+.work-detail .project-links {
+  margin-top: 24px;
+  gap: 8px 12px;
+}
+
+.work-detail .project-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--c-line-strong);
+  border-radius: 2px;
+  letter-spacing: 0.06em;
+}
+
+.work-detail .project-links a:hover {
+  opacity: 1;
+  background: var(--c-surface);
+}
+
+.work-detail .project-media {
+  margin: 32px 0;
+}
+
+.embed--video {
+  margin: 32px 0 0;
+}
+
+.audio-block {
+  margin-top: 32px;
+  padding: 16px 0;
+  border-top: 1px dotted var(--c-gray-light);
+  border-bottom: 1px dotted var(--c-gray-light);
+}
+
+.audio-block__label {
+  margin-bottom: 8px;
+  font-family: var(--font-en);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.14em;
+  color: var(--c-gray);
+}
+
+.audio-block audio {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+}
+
+/* 写真ギャラリー（図録風）：PC 2列・SP 1列。奇数枚のときは先頭の1枚を全幅に */
+.work-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+.work-gallery-grid--single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.work-gallery-grid__item {
+  margin: 0;
+  opacity: 1;
+  transform: none;
+}
+
+.work-gallery-grid__item--wide {
+  grid-column: 1 / -1;
+}
+
+.work-gallery-grid__item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: zoom-in;
+  background: var(--c-surface);
+}
+
+.work-gallery-grid__item figcaption {
+  margin-top: 8px;
+  font-size: var(--fs-xs);
+  letter-spacing: 0.08em;
+  line-height: 1.6;
+  color: var(--c-gray);
+}
+
+@media (max-width: 720px) {
+  .work-gallery-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+}
+
+/* ライトボックス */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 56px 16px;
+  background: rgba(20, 20, 26, 0.92);
+}
+
+.lightbox[hidden] {
+  display: none;
+}
+
+.lightbox__fig {
+  margin: 0;
+  max-width: min(1200px, 100%);
+  text-align: center;
+}
+
+.lightbox__fig img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100vh - 160px);
+  margin: 0 auto;
+}
+
+.lightbox__fig figcaption {
+  margin-top: 12px;
+  font-size: var(--fs-xs);
+  letter-spacing: 0.08em;
+  color: #e8e8ee;
+}
+
+.lightbox__btn {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.lightbox__btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.lightbox__btn:focus-visible {
+  outline-color: #fff;
+}
+
+.lightbox__close {
+  top: 16px;
+  right: 16px;
+}
+
+.lightbox__prev {
+  left: 16px;
+  top: 50%;
+  margin-top: -24px;
+}
+
+.lightbox__next {
+  right: 16px;
+  top: 50%;
+  margin-top: -24px;
+}
+
+.lightbox-open {
+  overflow: hidden;
+}
+
+/* Related Works / SNS */
+.related {
+  padding-top: 32px;
+  border-top: 1px solid var(--c-line);
+}
+
+.related__label {
+  margin-bottom: 16px;
+  font-family: var(--font-en);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.14em;
+  color: var(--c-gray);
+}
+
+.related__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.related-card {
+  display: block;
+  min-width: 0;
+}
+
+.related-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background: var(--c-surface);
+}
+
+.related-card__title {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.related-card:hover {
+  opacity: 0.65;
+}
+
+.related__sns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-top: 24px;
+}
+
+.related__sns a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-en);
+  font-size: var(--fs-sm);
+  letter-spacing: 0.1em;
+  border-bottom: 1px solid var(--c-line-strong);
+}
+
+.work-detail .back-link {
+  padding: 32px 0 64px;
+}
+
+@media (max-width: 480px) {
+  .related__grid {
+    gap: 16px;
+  }
+}
+
+/* ---------- 表示の安全網：JS の遅延・縦長コンテナでも写真欄が透明のまま残らないようにする ---------- */
+@keyframes a11y-reveal-fallback {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a11y-wipe-fallback {
+  to {
+    transform: scaleY(0);
+  }
+}
+
+.photo-stream.reveal-stagger > *,
+.work-gallery-grid > * {
+  animation: a11y-reveal-fallback 0.01s linear 2s forwards;
+}
+
+.photo-stream__item.img-wipe::after {
+  animation: a11y-wipe-fallback 0.01s linear 2s forwards;
+}
+
+.photo-stream__item.img-wipe img {
+  animation: a11y-reveal-fallback 0.01s linear 2s forwards;
+}
+
+/* ---------- トップ：肩書き（名前の下・導入文の上） ---------- */
+.hero__role {
+  margin-top: 16px;
+  font-family: var(--font-en);
+  font-size: var(--fs-sm);
+  letter-spacing: 0.14em;
   color: var(--c-fg-soft);
 }
 
 /* 英語表示では名前の下の英字行が肩書きと重複するため隠す */
 html[lang="en"] .hero--compact .hero__title-en {
   display: none;
-}
-
-/* トップ：3つの作品セクションの間隔を詰める（見出しと一覧を近づけ、セクション間は 8px 系の余白で区切る） */
-body[data-page="about"] .section .heading {
-  margin-bottom: var(--space-4);
-}
-
-body[data-page="about"] .section:not(.section--tight-top) {
-  padding-top: var(--space-5);
-}
-
-body[data-page="about"] .section {
-  padding-bottom: var(--space-3);
 }

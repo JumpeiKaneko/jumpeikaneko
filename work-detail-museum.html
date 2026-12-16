@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+Antique:wght@400;500;700&family=Zen+Old+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=41">
-<link rel="stylesheet" href="css/a11y.css?v=2">
+<link rel="stylesheet" href="css/a11y.css?v=3">
 <style>
 /* クリックで動画になるサムネイル（最上部画像） */
 .video-thumb {
@@ -68,7 +68,7 @@
 }
 </style>
 </head>
-<body data-page="work">
+<body data-page="work" class="work-detail">
 
 <header class="site-header">
   <div class="wrap site-header__row">
@@ -99,6 +99,9 @@
     <p class="project-head__eyebrow">Work — 2025</p>
     <h1 class="project-head__title" data-scramble data-en="After-School Museum for University Students">大学生の放課後ミュージアム</h1>
     <div class="project-head__meta">
+      <span data-en="<strong>Year</strong> 2025"><strong>年</strong> 2025</span>
+    </div>
+    <div class="project-head__meta">
       <span data-en="<strong>Format</strong> Workshop<span class=&quot;meta-sep&quot;> / </span><span class=&quot;meta-tail&quot;>Art Communication</span>"><strong>形態</strong> Workshop<span class="meta-sep"> ／ </span><span class="meta-tail">Art Communication</span></span>
     </div>
     <div class="project-head__meta">
@@ -108,14 +111,9 @@
       <a href="https://tobira-project.info/blog/university-student-lab.html" target="_blank" rel="noopener" data-en="Archive Site">アーカイブサイト</a>
       <a href="https://tobira-project.info/blog/event/20260125_forum_movie.html" target="_blank" rel="noopener" data-en="Forum Video Page">フォーラム映像 公開ページ</a>
       <a href="https://youtu.be/qrjDPr2DpTM" target="_blank" rel="noopener" data-en="Forum Recording">フォーラム記録動画</a>
+      <a href="https://www.instagram.com/jumpei.kaneko" target="_blank" rel="noopener" data-en="Instagram ↗">Instagram ↗</a>
     </div>
   </section>
-
-  <div class="marquee marquee--static">
-    <div class="marquee__track">
-      <span>大学生の放課後ミュージアム<em>／</em>みる・つくる・はなす<em>／</em>Workshop<em>／</em>東京都美術館</span>
-    </div>
-  </div>
 
   <div class="wrap">
     <div class="project-media project-media--full img-wipe reveal video-thumb" data-video-id="qrjDPr2DpTM" role="button" tabindex="0" aria-label="動画を再生">
@@ -158,6 +156,7 @@
         <span class="rq-list__text" data-en="Gather around the finished &quot;ideal wall&quot; and share, as a group, the reasons and concept behind the chosen works.">完成した「理想の壁」を囲み、作品を選んだ理由やコンセプトをグループでシェアする。</span>
       </div>
     </div>
+    <div class="embed embed--video"><iframe referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/qrjDPr2DpTM" title="大学生の放課後ミュージアム フォーラム記録" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
   </section>
 
   <section class="section wrap">
@@ -176,9 +175,23 @@
       </p>
     </div>
 
-    <div class="embed reveal">
-      <iframe referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/qrjDPr2DpTM" title="大学生の放課後ミュージアム フォーラム記録" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+  </section>
+
+  <section class="related wrap">
+    <p class="related__label" data-en="Related Works">Related Works</p>
+    <div class="related__grid">
+        <a href="work-detail-kikue.html" class="related-card">
+          <img src="strip/kikue-06.jpg" alt="" loading="lazy" decoding="async">
+          <span class="related-card__title" data-en="Making a Painting to Listen To">聴く絵画をつくる</span>
+        </a>
+        <a href="work-detail-soundscape-workshop.html" class="related-card">
+          <img src="strip/soundscape-01.jpg" alt="" loading="lazy" decoding="async">
+          <span class="related-card__title" data-en="Field Recording Workshop for Listening Closely to Instruments and Environment">楽器と環境をよく聴くためのフィールドレコーディング・ワークショップ</span>
+        </a>
     </div>
+    <p class="related__sns">
+        <a href="https://www.instagram.com/jumpei.kaneko" target="_blank" rel="noopener">Instagram ↗</a>
+    </p>
   </section>
 
   <a href="work.html" class="back-link wrap">← Back to Work</a>
@@ -241,6 +254,6 @@
   });
 })();
 </script>
-<script src="js/main.js?v=10"></script>
+<script src="js/main.js?v=11"></script>
 </body>
 </html>
