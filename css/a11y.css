@@ -349,6 +349,11 @@ main {
   color: var(--c-fg);
 }
 
+/* SNS 行のすぐ下に置く PDF リンク（同じ行間リズムで 1 行分だけ離す） */
+.hero__sns--pdf {
+  margin-top: 12px;
+}
+
 /* ---------- CV：プロフィール 2 カラム（写真 | 名前・紹介文・SNS） ---------- */
 .cv-profile {
   display: flex;
