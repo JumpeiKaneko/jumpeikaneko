@@ -1038,3 +1038,1108 @@ body[data-page="cv"] .timeline__date {
 .work-grid .work-card__media img {
   filter: saturate(0.94) contrast(0.97);
 }
+
+/* ---------- 文字の統一（About を基準に、全ページの本文・見出しを同じ尺度へ） ----------
+   本文 13.12px / 行間 2 / 字間 .1em / #4a4a58、リスト 同サイズで字間 .06em、
+   節見出し 明朝 18px、リンク類 13.12px */
+:root {
+  --t-body: 0.82rem;
+  --t-ink: #4a4a58;
+}
+
+.contact-block__lead,
+.cv-profile p,
+.work-card__desc,
+.work-grid .work-card--banner .work-card__desc {
+  font-size: var(--t-body);
+  line-height: 2;
+  letter-spacing: 0.1em;
+  color: var(--t-ink);
+}
+
+.news-item__text,
+.timeline__text,
+body[data-page="cv"] .timeline__text {
+  font-size: var(--t-body);
+  line-height: 1.9;
+  letter-spacing: 0.06em;
+  color: var(--t-ink);
+}
+
+.news-item__date,
+.timeline__date,
+body[data-page="cv"] .timeline__date {
+  font-size: var(--t-body);
+  letter-spacing: 0.06em;
+}
+
+.contact-block__mail {
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+}
+
+.project-links a,
+.cv-profile__meta a,
+.hero__sns a {
+  font-size: var(--t-body);
+  letter-spacing: 0.1em;
+}
+
+.cv-profile__name {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.25rem;
+  letter-spacing: 0.06em;
+}
+
+.heading__title,
+body[data-page] .heading__title {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+
+@media (max-width: 720px) {
+  :root {
+    --gutter: 24px;
+    --fs-xs: 0.75rem;
+    --fs-sm: 0.8125rem;
+    --fs-base: 1rem;
+    --fs-md: 1.0625rem;
+    --lh-body: 1.8;
+  }
+}
+
+/* ---------- メタ情報（年・形態・場所・撮影者）を全ページで同じ体裁に ---------- */
+.project-head__meta,
+.photo-stream__cap,
+.work-credit {
+  line-height: var(--lh-tight);
+}
+
+.work-credit {
+  margin-top: var(--space-4);
+  font-size: var(--fs-xs);
+}
+
+/* ---------- トップ：名前 → 導入文 → 作品グリッド ---------- */
+.hero--compact {
+  padding-top: 80px;
+  padding-bottom: 0;
+}
+
+body[data-page="about"] .section--tight-top {
+  padding-top: 88px;
+}
+
+.hero--compact .hero__title-en {
+  margin-top: var(--space-1);
+}
+
+.hero__intro {
+  max-width: 780px;
+  margin-top: var(--space-3);
+}
+
+/* ---------- マーキー帯：動かさず、1回分のテキストを静かな1行で見せる ---------- */
+.marquee--static {
+  white-space: normal;
+  padding: var(--space-2) 0;
+}
+
+.marquee--static .marquee__track {
+  display: block;
+  animation: none;
+  transform: none;
+}
+
+/* 連番は表示せず、見出し・本文・写真の左端を1本の縦軸に揃える */
+.heading__num {
+  display: none;
+}
+
+.rq-list {
+  max-width: none;
+}
+
+.rq-list__item {
+  grid-template-columns: 32px 1fr;
+  gap: 16px;
+}
+
+/* ---------- 大見出し・英字ラベル・縦余白（近接の原則） ---------- */
+h1,
+.project-head__title,
+.hero__title {
+  font-size: 1.875rem !important;
+  line-height: 1.375;
+  letter-spacing: 0.03em;
+}
+
+h2,
+.heading__title {
+  font-size: 1.25rem;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 720px) {
+  h1,
+  .project-head__title,
+  .hero__title {
+    font-size: 1.5rem !important;
+  }
+
+  h2,
+  .heading__title {
+    font-size: 1.125rem;
+  }
+}
+
+.project-head__eyebrow,
+.work-card__tags,
+.heading__en {
+  letter-spacing: 0.14em;
+}
+
+.project-head {
+  padding-top: 80px;
+  padding-bottom: 48px;
+}
+
+.hero {
+  padding-top: 80px;
+}
+
+/* 同じ塊の中は 32〜48px、大きな塊同士は 96px（48 + 48）で区切る。線は引かない */
+.section {
+  padding-top: 48px;
+  padding-bottom: 48px;
+}
+
+.section + .section {
+  border-top: 0;
+}
+
+.section--tight-top {
+  padding-top: 0;
+}
+
+.heading {
+  margin-bottom: 32px;
+}
+
+main {
+  padding-bottom: 120px;
+}
+
+@media (max-width: 720px) {
+  .project-head {
+    padding-top: 40px;
+    padding-bottom: 32px;
+  }
+
+  .hero {
+    padding-top: 40px;
+  }
+
+  .section {
+    padding-top: 32px;
+    padding-bottom: 32px;
+  }
+
+  .heading {
+    margin-bottom: 24px;
+  }
+
+  main {
+    padding-bottom: 64px;
+  }
+}
+
+/* ---------- 作品カード（トップ・Work 一覧）：16:10 サムネ → 題名 → 年・形式 → 点線 → 抜粋 ---------- */
+/* カードの外枠・外側パディングをなくし、画像の左端を見出し・本文と同じ縦ラインに揃える */
+.work-grid {
+  border: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 88px 48px;
+}
+
+.work-grid .work-card:not(.work-card--banner) {
+  border: 0;
+  padding: 0;
+  gap: 0;
+  background: none;
+  min-width: 0;
+}
+
+.work-grid .work-card:not(.work-card--banner):hover {
+  background: none;
+}
+
+.work-grid .work-card__media {
+  aspect-ratio: 16 / 10;
+  margin-bottom: 16px;
+}
+
+.work-grid .work-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.work-grid .work-card__title {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.work-grid .work-card__tags {
+  margin-top: 8px;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  line-height: 1.6;
+}
+
+.work-grid .work-card__desc {
+  margin-top: 16px;
+  font-size: 0.8125rem;
+  line-height: 1.65;
+  letter-spacing: 0.03em;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+}
+
+.work-grid .work-card--banner {
+  padding: 32px;
+}
+
+.work-grid .work-card--banner .work-card__tags {
+  margin-top: 0;
+  margin-bottom: 8px;
+}
+
+.work-grid .work-card--banner .work-card__desc {
+  display: block;
+  -webkit-line-clamp: unset;
+  max-width: none;
+}
+
+.work-grid--banner {
+  margin-bottom: 0;
+}
+
+@media (max-width: 720px) {
+  .work-grid,
+  body[data-page="about"] .work-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 56px;
+  }
+
+  .work-grid .work-card--banner {
+    padding: 24px;
+  }
+}
+
+/* ---------- トップ：All Works 導線 ---------- */
+.all-works {
+  display: inline-block;
+  margin-top: 96px;
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  letter-spacing: 0.08em;
+}
+
+.hero__sns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-top: 32px;
+}
+
+.hero__sns a,
+.cv-profile__meta a,
+.related__sns a,
+.project-links a {
+  border-bottom: 0;
+  min-height: 0;
+  transition: opacity 300ms var(--ease);
+}
+
+.hero__sns a:hover,
+.cv-profile__meta a:hover,
+.related__sns a:hover,
+.project-links a:hover,
+.all-works:hover {
+  opacity: 0.55;
+}
+
+.hero__sns a {
+  font-family: var(--font-en);
+  font-size: 0.875rem;
+  letter-spacing: 0.1em;
+  color: var(--c-fg);
+}
+
+/* ---------- CV：プロフィール 2 カラム（写真 | 名前・紹介文・SNS） ---------- */
+.cv-profile {
+  display: flex;
+  align-items: flex-start;
+  gap: 48px;
+}
+
+.cv-profile__aside {
+  flex: 0 0 40%;
+  max-width: 440px;
+}
+
+.cv-profile__photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: cover;
+  border: 0;
+  border-radius: 0;
+  background: var(--c-surface);
+}
+
+.cv-profile__text {
+  flex: 1;
+  min-width: 0;
+}
+
+.cv-profile__name {
+  font-size: 1.25rem !important;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  margin-bottom: 24px;
+}
+
+body[data-page="cv"] .cv-profile__text .prose {
+  max-width: none;
+  font-size: 0.9375rem;
+  line-height: 1.95;
+  letter-spacing: 0.04em;
+}
+
+.cv-profile__meta {
+  margin-top: 24px;
+  font-size: 0.8125rem;
+}
+
+.cv-profile__meta li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+.cv-profile__meta a {
+  margin-right: 0;
+}
+
+@media (max-width: 720px) {
+  .cv-profile {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .cv-profile__aside {
+    flex: none;
+    width: 100%;
+    max-width: none;
+  }
+
+  .cv-profile__name {
+    font-size: 1.125rem !important;
+  }
+
+  body[data-page="cv"] .cv-profile__text .prose {
+    font-size: 0.875rem;
+  }
+}
+
+/* CV の略歴：罫線・ホバー背景・2 列をやめ、線なしの箇条書きにする（CV ページのみ） */
+body[data-page="cv"] main > .section {
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+
+body[data-page="cv"] main > .section:first-child {
+  padding-top: 80px;
+}
+
+body[data-page="cv"] .heading__en {
+  display: none;
+}
+
+body[data-page="cv"] .heading__title {
+  font-size: 1.125rem;
+  letter-spacing: 0.06em;
+}
+
+body[data-page="cv"] .heading {
+  margin-bottom: 24px;
+}
+
+body[data-page="cv"] .timeline {
+  display: block;
+  border: 0;
+  padding-left: 1em;
+}
+
+body[data-page="cv"] .timeline__row {
+  display: block;
+  border: 0;
+  padding: 2px 0;
+  background: none;
+  font-size: 0.875rem;
+  line-height: 2;
+  letter-spacing: 0.03em;
+}
+
+body[data-page="cv"] .timeline__row:hover {
+  padding-left: 0;
+  background: none;
+}
+
+body[data-page="cv"] .timeline__row::before {
+  content: "-";
+  margin-right: 0.6em;
+  color: var(--c-gray);
+}
+
+body[data-page="cv"] .timeline__date {
+  display: inline;
+  margin-right: 0.75em;
+  font-family: var(--font-en);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #1c1c24;
+}
+
+body[data-page="cv"] .timeline__text {
+  display: inline;
+  font-size: 0.875rem;
+  line-height: 2;
+  color: #1c1c24;
+}
+
+@media (max-width: 720px) {
+  body[data-page="cv"] main > .section:first-child {
+    padding-top: 40px;
+  }
+}
+
+/* 作品詳細：記事部分は 896px（ヘッダー・フッターは 1200px のまま） */
+body.work-detail main .wrap {
+  max-width: calc(896px + 2 * var(--gutter));
+}
+
+/* ---------- 作品詳細（body.work-detail のみ） ---------- */
+.work-detail .project-head__meta {
+  margin-top: 8px;
+  gap: 4px 24px;
+  line-height: 1.7;
+}
+
+.work-detail .project-head__meta:first-of-type {
+  margin-top: 24px;
+}
+
+.work-detail .project-head__meta strong {
+  display: inline-block;
+  min-width: 5.5em;
+  letter-spacing: 0.1em;
+}
+
+.work-detail .project-links {
+  margin-top: 24px;
+  gap: 8px 24px;
+}
+
+.work-detail .project-links a {
+  font-size: 0.875rem;
+  border: 0;
+  padding: 0;
+  letter-spacing: 0.06em;
+}
+
+.work-detail .project-links a:hover {
+  opacity: 0.55;
+}
+
+.work-detail .project-media {
+  margin: 32px 0;
+}
+
+.embed--video {
+  margin: 32px 0 0;
+}
+
+.audio-block {
+  margin-top: 32px;
+}
+
+.audio-block__label {
+  margin-bottom: 8px;
+  font-family: var(--font-en);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.14em;
+  color: var(--c-gray);
+}
+
+.audio-block audio {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+}
+
+/* 写真ギャラリー（図録風）：PC 2列・SP 1列。奇数枚のときは先頭の1枚を全幅に */
+.work-gallery-grid {
+  display: block;
+  columns: 2;
+  column-gap: 10px;
+}
+
+.work-gallery-grid__item {
+  margin: 0 0 10px;
+  break-inside: avoid;
+  opacity: 1;
+  transform: none;
+}
+
+.work-gallery-grid__item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: cover;
+  cursor: zoom-in;
+  background: var(--c-surface);
+}
+
+.work-gallery-grid__item figcaption {
+  margin-top: 8px;
+  font-size: var(--fs-xs);
+  letter-spacing: 0.08em;
+  line-height: 1.6;
+  color: var(--c-gray);
+}
+
+@media (max-width: 720px) {
+  .work-gallery-grid {
+    columns: 1;
+  }
+}
+
+/* ライトボックス */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 56px 16px;
+  background: rgba(20, 20, 26, 0.92);
+}
+
+.lightbox[hidden] {
+  display: none;
+}
+
+.lightbox__fig {
+  margin: 0;
+  max-width: min(1200px, 100%);
+  text-align: center;
+}
+
+.lightbox__fig img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100vh - 160px);
+  aspect-ratio: auto;
+  object-fit: contain;
+  margin: 0 auto;
+}
+
+.lightbox__fig figcaption {
+  margin-top: 12px;
+  font-size: var(--fs-xs);
+  letter-spacing: 0.08em;
+  color: #e8e8ee;
+}
+
+.lightbox__btn {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.lightbox__btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.lightbox__btn:focus-visible {
+  outline-color: #fff;
+}
+
+.lightbox__close {
+  top: 16px;
+  right: 16px;
+}
+
+.lightbox__prev {
+  left: 16px;
+  top: 50%;
+  margin-top: -24px;
+}
+
+.lightbox__next {
+  right: 16px;
+  top: 50%;
+  margin-top: -24px;
+}
+
+.lightbox-open {
+  overflow: hidden;
+}
+
+/* Related Works / SNS */
+.related {
+  padding-top: 48px;
+  padding-bottom: 48px;
+}
+
+.related__label {
+  margin-bottom: 16px;
+  font-family: var(--font-en);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.14em;
+  color: var(--c-gray);
+}
+
+.related__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px;
+}
+
+.related-card {
+  display: block;
+  min-width: 0;
+}
+
+.related-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background: var(--c-surface);
+}
+
+.related-card__title {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.related-card:hover {
+  opacity: 0.65;
+}
+
+.related__sns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-top: 24px;
+}
+
+.related__sns a {
+  font-family: var(--font-en);
+  font-size: var(--fs-sm);
+  letter-spacing: 0.1em;
+}
+
+.work-detail .back-link {
+  padding: 48px 0 0;
+}
+
+@media (max-width: 480px) {
+  .related__grid {
+    gap: 16px;
+  }
+}
+
+/* ---------- 表示の安全網：JS の遅延・縦長コンテナでも写真欄が透明のまま残らないようにする ---------- */
+@keyframes a11y-reveal-fallback {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a11y-wipe-fallback {
+  to {
+    transform: scaleY(0);
+  }
+}
+
+.photo-stream.reveal-stagger > *,
+.work-gallery-grid > * {
+  animation: a11y-reveal-fallback 0.01s linear 2s forwards;
+}
+
+.photo-stream__item.img-wipe::after {
+  animation: a11y-wipe-fallback 0.01s linear 2s forwards;
+}
+
+.photo-stream__item.img-wipe img {
+  animation: a11y-reveal-fallback 0.01s linear 2s forwards;
+}
+
+/* ---------- トップ：肩書き（名前の下・導入文の上） ---------- */
+.hero__role {
+  margin-top: 16px;
+  font-family: var(--font-en);
+  font-size: var(--fs-sm);
+  letter-spacing: 0.14em;
+  color: var(--c-fg-soft);
+}
+
+/* 英語表示では名前の下の英字行が肩書きと重複するため隠す */
+html[lang="en"] .hero--compact .hero__title-en {
+  display: none;
+}
+
+/* ---------- News：日付 160px ｜ 明朝タイトル・会場・説明 ---------- */
+.news-item {
+  grid-template-columns: 160px 1fr auto;
+}
+
+@media (max-width: 720px) {
+  .hero--compact {
+    padding-top: 40px;
+    padding-bottom: 0;
+  }
+
+  body[data-page="about"] .section--tight-top {
+    padding-top: 56px;
+  }
+
+  .news-item {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
+
+
+/* ---------- 追加：トップ冒頭の幅・CV 略歴のぶら下げ・スマホ最終調整 ---------- */
+.hero__content,
+.hero__intro {
+  max-width: none;
+}
+
+.br-pc {
+  display: inline;
+}
+
+body[data-page="cv"] .timeline__row {
+  padding: 3px 0 3px 1.2em;
+  text-indent: -1.2em;
+}
+
+@media (max-width: 480px) {
+  .related__grid {
+    gap: 24px;
+  }
+}
+
+@media (max-width: 720px) {
+  .br-pc {
+    display: none;
+  }
+
+  .prose,
+  .pickup__text,
+  .timeline__text,
+  .project-head__meta,
+  .apply-box__note,
+  .news-item,
+  .site-footer,
+  h1,
+  h2,
+  h3,
+  .hero__title,
+  .heading__title,
+  .project-head__title,
+  .pickup__title,
+  .apply-box__main {
+    word-break: normal;
+    text-wrap: wrap;
+  }
+
+  :root {
+    --gutter: 20px;
+    --fs-xs: 0.6875rem;
+    --fs-sm: 0.75rem;
+    --fs-base: 0.8125rem;
+    --fs-md: 0.875rem;
+    --lh-body: 1.85;
+  }
+
+  h1,
+  .project-head__title,
+  .hero__title {
+    font-size: 1.25rem !important;
+  }
+
+  h2,
+  .heading__title {
+    font-size: 1rem;
+  }
+
+  .prose,
+  .timeline__text,
+  .news-item__text,
+  .rq-list__text {
+    font-size: 0.8125rem;
+    line-height: 1.85;
+  }
+
+  .work-grid .work-card__title {
+    font-size: 0.9375rem;
+  }
+
+  .work-grid .work-card__tags {
+    font-size: 0.6875rem;
+  }
+
+  .work-grid .work-card__desc {
+    font-size: 0.75rem;
+    line-height: 1.7;
+  }
+
+  .cv-profile__name {
+    font-size: 1rem !important;
+  }
+
+  body[data-page="cv"] .cv-profile__text .prose {
+    font-size: 0.8125rem;
+    line-height: 1.85;
+  }
+
+  body[data-page="cv"] .heading__title {
+    font-size: 0.9375rem;
+  }
+
+  body[data-page="cv"] .timeline {
+    padding-left: 0;
+  }
+
+  body[data-page="cv"] .timeline__row {
+    display: grid;
+    grid-template-columns: 76px 1fr;
+    gap: 8px;
+    align-items: baseline;
+    padding: 6px 0;
+    text-indent: 0;
+    line-height: 1.75;
+  }
+
+  body[data-page="cv"] .timeline__row::before {
+    display: none;
+  }
+
+  body[data-page="cv"] .timeline__date {
+    margin-right: 0;
+    font-size: 0.75rem;
+  }
+
+  body[data-page="cv"] .timeline__text {
+    font-size: 0.75rem;
+    line-height: 1.75;
+  }
+
+  .hero__role,
+  .hero__sns a,
+  .all-works,
+  .work-detail .project-links a,
+  .related__sns a,
+  .news-item__date {
+    font-size: 0.75rem;
+  }
+}
+
+
+/* =====================================================================
+   最終調整（2026-12）
+   ===================================================================== */
+
+/* ---------- Work：Project Overview バナー ----------
+   塗りつぶしをやめ、News のリストと同じ上下の極細罫線だけで区切る。
+   ラベル・矢印は他ページと同じグレー（hover で墨色） */
+.work-grid .work-card--banner,
+.work-grid .work-card--banner:hover {
+  background: none;
+}
+
+.work-grid .work-card--banner {
+  padding: 24px 0;
+  border: 0;
+  border-top: 1px solid var(--c-line);
+  border-bottom: 1px solid var(--c-line);
+  flex-direction: row;
+  align-items: center;
+}
+
+.work-grid .work-card--banner .work-card__tags,
+.work-grid .work-card--banner .work-card__tags span {
+  color: var(--c-gray);
+}
+
+.work-grid .work-card--banner .work-card__arrow {
+  font-size: var(--fs-sm);
+  color: var(--c-gray);
+  transition: transform 300ms var(--ease), color 300ms var(--ease);
+}
+
+.work-grid .work-card--banner:hover .work-card__arrow {
+  color: var(--c-fg);
+  transform: translateX(4px);
+}
+
+@media (max-width: 720px) {
+  .work-grid .work-card--banner {
+    padding: 20px 0;
+  }
+}
+
+/* ---------- CV：年号の左のハイフンをやめ、News と同じ 2 カラム（日付 | 本文） ---------- */
+body[data-page="cv"] .timeline {
+  padding-left: 0;
+}
+
+body[data-page="cv"] .timeline__row::before {
+  display: none;
+}
+
+@media (min-width: 721px) {
+  body[data-page="cv"] .timeline__row {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: var(--space-4);
+    align-items: baseline;
+    padding: 3px 0;
+    text-indent: 0;
+  }
+
+  body[data-page="cv"] .timeline__date {
+    margin-right: 0;
+    font-weight: 400;
+    color: var(--c-gray);
+  }
+}
+
+body[data-page="cv"] .timeline__date {
+  font-weight: 400;
+  color: var(--c-gray);
+}
+
+/* ---------- CV：ポートレートは 4:3（差し替え前提でトリミングに強く） ---------- */
+.cv-profile__photo {
+  aspect-ratio: 4 / 3;
+  height: auto;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+/* ---------- Work サムネイル：トーン差をごく控えめに均す（元画像は変更しない） ---------- */
+.work-grid .work-card__media img {
+  filter: saturate(0.94) contrast(0.97);
+}
+
+/* ---------- 文字の統一（About を基準に、全ページの本文・見出しを同じ尺度へ） ----------
+   本文 13.12px / 行間 2 / 字間 .1em / #4a4a58、リスト 同サイズで字間 .06em、
+   節見出し 明朝 18px、リンク類 13.12px */
+:root {
+  --t-body: 0.82rem;
+  --t-ink: #4a4a58;
+}
+
+.contact-block__lead,
+.cv-profile p,
+.work-card__desc,
+.work-grid .work-card--banner .work-card__desc {
+  font-size: var(--t-body);
+  line-height: 2;
+  letter-spacing: 0.1em;
+  color: var(--t-ink);
+}
+
+.news-item__text,
+.timeline__text,
+body[data-page="cv"] .timeline__text {
+  font-size: var(--t-body);
+  line-height: 1.9;
+  letter-spacing: 0.06em;
+  color: var(--t-ink);
+}
+
+.news-item__date,
+.timeline__date,
+body[data-page="cv"] .timeline__date {
+  font-size: var(--t-body);
+  letter-spacing: 0.06em;
+}
+
+.contact-block__mail {
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+}
+
+.project-links a,
+.cv-profile__meta a,
+.hero__sns a {
+  font-size: var(--t-body);
+  letter-spacing: 0.1em;
+}
+
+.cv-profile__name {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.25rem;
+  letter-spacing: 0.06em;
+}
+
+.news-list ~ h2,
+main section h2.heading__title,
+body[data-page="cv"] main h2:not(.cv-profile__name),
+body[data-page="news"] main h2,
+.section > .heading,
+.heading {
+  font-family: var(--font-display);
+}
+
+@media (max-width: 720px) {
+  :root { --t-body: 0.875rem; }
+}
