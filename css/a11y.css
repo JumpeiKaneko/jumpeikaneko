@@ -291,6 +291,7 @@ main {
 .work-grid .work-card--banner .work-card__desc {
   display: block;
   -webkit-line-clamp: unset;
+  max-width: none;
 }
 
 .work-grid--banner {
