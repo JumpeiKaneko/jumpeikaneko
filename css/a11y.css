@@ -349,11 +349,6 @@ main {
   color: var(--c-fg);
 }
 
-/* SNS 行のすぐ下に置く PDF リンク（同じ行間リズムで 1 行分だけ離す） */
-.hero__sns--pdf {
-  margin-top: 12px;
-}
-
 /* ---------- CV：プロフィール 2 カラム（写真 | 名前・紹介文・SNS） ---------- */
 .cv-profile {
   display: flex;
@@ -953,4 +948,92 @@ body[data-page="cv"] .timeline__row {
   .news-item__date {
     font-size: 0.75rem;
   }
+}
+
+
+/* =====================================================================
+   最終調整（2026-12）
+   ===================================================================== */
+
+/* ---------- Work：Project Overview バナー ----------
+   塗りつぶしをやめ、News のリストと同じ上下の極細罫線だけで区切る。
+   ラベル・矢印は他ページと同じグレー（hover で墨色） */
+.work-grid .work-card--banner,
+.work-grid .work-card--banner:hover {
+  background: none;
+}
+
+.work-grid .work-card--banner {
+  padding: 24px 0;
+  border: 0;
+  border-top: 1px solid var(--c-line);
+  border-bottom: 1px solid var(--c-line);
+  flex-direction: row;
+  align-items: center;
+}
+
+.work-grid .work-card--banner .work-card__tags,
+.work-grid .work-card--banner .work-card__tags span {
+  color: var(--c-gray);
+}
+
+.work-grid .work-card--banner .work-card__arrow {
+  font-size: var(--fs-sm);
+  color: var(--c-gray);
+  transition: transform 300ms var(--ease), color 300ms var(--ease);
+}
+
+.work-grid .work-card--banner:hover .work-card__arrow {
+  color: var(--c-fg);
+  transform: translateX(4px);
+}
+
+@media (max-width: 720px) {
+  .work-grid .work-card--banner {
+    padding: 20px 0;
+  }
+}
+
+/* ---------- CV：年号の左のハイフンをやめ、News と同じ 2 カラム（日付 | 本文） ---------- */
+body[data-page="cv"] .timeline {
+  padding-left: 0;
+}
+
+body[data-page="cv"] .timeline__row::before {
+  display: none;
+}
+
+@media (min-width: 721px) {
+  body[data-page="cv"] .timeline__row {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: var(--space-4);
+    align-items: baseline;
+    padding: 3px 0;
+    text-indent: 0;
+  }
+
+  body[data-page="cv"] .timeline__date {
+    margin-right: 0;
+    font-weight: 400;
+    color: var(--c-gray);
+  }
+}
+
+body[data-page="cv"] .timeline__date {
+  font-weight: 400;
+  color: var(--c-gray);
+}
+
+/* ---------- CV：ポートレートは 4:3（差し替え前提でトリミングに強く） ---------- */
+.cv-profile__photo {
+  aspect-ratio: 4 / 3;
+  height: auto;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+/* ---------- Work サムネイル：トーン差をごく控えめに均す（元画像は変更しない） ---------- */
+.work-grid .work-card__media img {
+  filter: saturate(0.94) contrast(0.97);
 }
